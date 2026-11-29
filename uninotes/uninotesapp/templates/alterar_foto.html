@@ -1,0 +1,50 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alterar foto</title>
+</head>
+
+<body>
+
+    <div class="modal-alterar-foto">
+        <div class="modal-conteudo">
+
+            <div class="modal-cabecalho">
+                <h2>Alterar foto</h2>
+                <a href="{% url 'configuracoes' %}" class="fechar">X</a>
+            </div>
+
+            <p>Escolha uma imagem para o seu perfil.</p>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+
+            <div class="foto-perfil">
+                {% if aluno.foto %}
+                    <img src="{{ aluno.foto.url }}" alt="Foto de perfil">
+                {% else %}
+                    <img src="{% static 'imagens/perfil-de-usuario.png' %}" alt="Foto de perfil">
+                {% endif %}
+            </div>
+
+            <form action="{% url 'alterar_foto' %}" method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <input type="file" id="foto" name="foto" accept="image/*" required>
+
+                <button type="submit" class="salvar-foto">Salvar Foto</button>
+            </form>
+
+        </div>
+    </div>
+
+</body>
+</html>
