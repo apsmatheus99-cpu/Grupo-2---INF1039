@@ -15,6 +15,7 @@ from django.contrib.auth import update_session_auth_hash
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 
+
 def login(request):
     return render(request, 'tela_login.html')
 
@@ -364,3 +365,12 @@ def dessalvar_material(request, material_id):
         return redirect('salvos')
 
     return redirect('material', material_id=material_id)
+
+
+@login_required(login_url='login')
+def perfil(request):
+    usuario = request.user
+    materiais_publicados = Material.objects.filter(usuario=usuario)
+    quantidade_publicados = materiais_publicados.count()
+    contexto = {'usuario': usuario,'materiais_publicados': materiais_publicados,'quantidade_publicados': quantidade_publicados,}
+    return render(request, 'tela_de_perfil.html', contexto)

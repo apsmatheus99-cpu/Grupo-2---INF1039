@@ -24,10 +24,10 @@
             </div>
 
             <div>
-                <h2>Lucas Praciano Soares</h2>
-                <p>Arquitetura e Urbanismo · FGV</p>
-                <p>2º período</p>
-                <p>apsmatheus99@gmail.com</p>
+                <h2>{{ usuario.get_full_name|default:usuario.username }}</h2>
+                <p>{{ curso_nome|default:"Curso não informado" }}</p>
+                <p>{{ periodo|default:"Período não informado" }}</p>
+                <p>{{ usuario.email }}</p>
             </div>
         </div>
 
@@ -39,7 +39,7 @@
             </div>
 
             <div>
-                <h2>1</h2>
+                <h2>{{ quantidade_publicados }}</h2>
                 <p>Materiais salvos</p>
             </div>
 
