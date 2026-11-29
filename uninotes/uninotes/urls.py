@@ -20,7 +20,8 @@ from django.urls import path, include
 from uninotesapp.views import *
 from django.conf import settings
 from django.conf.urls.static import static
-from uninotesapp import views
+
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -56,7 +57,6 @@ urlpatterns = [
     path('material/<int:material_id>/baixar/', baixar_material, name='baixar_material'),
     path('material/<int:material_id>/salvar/', salvar_material, name='salvar_material'),
     path('material/<int:material_id>/dessalvar/', dessalvar_material, name='dessalvar_material'),
-    path('perfil/', views.perfil, name='perfil'),
 
 ]
 if settings.DEBUG:

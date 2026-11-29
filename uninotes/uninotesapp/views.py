@@ -113,10 +113,6 @@ def configuracoes(request):
     return render(request, 'pagina_configuracoes.html')
 
 @login_required(login_url='login')
-def perfil(request):
-    return render(request, 'tela_de_perfil.html')
-
-@login_required(login_url='login')
 def estatisticas(request):
     return render(request, 'tela_estatistica.html')
 
@@ -196,23 +192,55 @@ def logout_usuario(request):
     return redirect("login")        
 
 
+
 def cadastro_usuario(request):
     if request.method == 'POST':
-        password = request.POST['password']
-        confirmpassword = request.POST['confirmpassword']
+        password = request.POST.get('password')
+        confirmpassword = request.POST.get('confirmpassword')
 
         if password != confirmpassword:
             messages.error(request, "As senhas não coincidem.")
             return redirect("cadastro")
 
-        user = User.objects.create_user(
-            request.POST['name'],
-            request.POST['email'], 
-            request.POST['password'])
+        nome = request.POST.get('name')
+        email = request.POST.get('email')
+        curso_id = request.POST.get('curso')
+        instituicao_id = request.POST.get('instituicao')
+        periodo = request.POST.get('periodo')
 
-        user.save()
+
+        if not nome or not email or not curso_id or not instituicao_id or not periodo:
+            messages.error(request, "Preencha todos os campos.")
+            return redirect("cadastro")
+
+        if not periodo.isdecimal() or int(periodo) <= 0:
+            messages.error(request, "Informe um período válido.")
+            return redirect("cadastro")
+
+        
+        curso = get_object_or_404(Curso, id=curso_id)
+        faculdade = get_object_or_404(Faculdade, id=instituicao_id)
+
+        
+        user = User.objects.create_user(
+            username=nome,
+            email=email,
+            password=password
+        )
+
+        
+        Aluno.objects.create(
+            usuario=user,
+            name=nome,
+            curso=curso,
+            instituicao=faculdade,
+            periodo=int(periodo)
+        )
+
         return redirect("login")
-    return render(request, "tela_cadastro.html")
+
+    return redirect("tela_cadastro")
+
 
 @login_required
 @require_POST
@@ -391,10 +419,19 @@ def dessalvar_material(request, material_id):
     return redirect('material', material_id=material_id)
 
 
+
+
 @login_required(login_url='login')
 def perfil(request):
     usuario = request.user
+    aluno = Aluno.objects.filter(usuario=usuario).select_related('curso', 'instituicao').first()
     materiais_publicados = Material.objects.filter(usuario=usuario)
-    quantidade_publicados = materiais_publicados.count()
-    contexto = {'usuario': usuario,'materiais_publicados': materiais_publicados,'quantidade_publicados': quantidade_publicados,}
+    contexto = {'usuario': usuario,
+        'aluno': aluno,
+        'curso_nome': aluno.curso.name if aluno and aluno.curso else '',
+        'periodo': aluno.periodo if aluno else '',
+        'instituicao_nome': aluno.instituicao.name if aluno and aluno.instituicao else '',
+        'materiais_publicados': materiais_publicados,
+        'quantidade_publicados': materiais_publicados.count(),
+    }
     return render(request, 'tela_de_perfil.html', contexto)

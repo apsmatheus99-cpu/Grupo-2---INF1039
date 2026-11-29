@@ -26,10 +26,15 @@
             <div>
                 <h2>{{ usuario.get_full_name|default:usuario.username }}</h2>
                 <p>{{ curso_nome|default:"Curso não informado" }}</p>
-                <p>{{ periodo|default:"Período não informado" }}</p>
+                <p>{% if periodo %}
+                    {{ periodo }}º período
+                    {% else %}
+                        Período não informado
+                    {% endif %}</p>
                 <p>{{ usuario.email }}</p>
             </div>
         </div>
+
 
         <div>
 
