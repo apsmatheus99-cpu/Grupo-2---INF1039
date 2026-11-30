@@ -33,13 +33,15 @@
             <button>⋮</button>
         </a>
 
-        <div class="opcoes-box">
-            <img src="{% static 'imagens/foto.PNG' %}">
+      <a href="{% url 'alterar_foto' %}" class="opcoes-box">
+            <img src="{% static 'imagens/foto.png' %}">
             <div class="textos">
                 <p><b>Alterar foto</b></p>
                 <h5>Escolha uma imagem para o seu perfil</h5>
             </div>
             <button>⋮</button>
+      </a>
+              
         </div>
         <div class="opcoes-box">
             <img src="{% static 'imagens/privacidade.PNG' %}">
