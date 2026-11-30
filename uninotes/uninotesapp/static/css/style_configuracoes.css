@@ -154,6 +154,11 @@ body{
     margin-right: 15px;
 }
 
+.configuracoes a.opcoes-box {
+    color: inherit;
+    text-decoration: none;
+}
+
 .configuracoes .opcoes-box .textos {
     display: flex;
     flex-direction: column;
@@ -169,7 +174,8 @@ body{
     color: #95987E;
 }
 
-.configuracoes .opcoes-box button {
+.configuracoes .opcoes-box button,
+.configuracoes .opcoes-box .opcoes-icone {
     margin-left: auto;
     background: none;
     border: none;
