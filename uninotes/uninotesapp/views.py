@@ -14,6 +14,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth import update_session_auth_hash
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
+from PIL import Image
 
 
 def login(request):
@@ -435,3 +436,39 @@ def perfil(request):
         'quantidade_publicados': materiais_publicados.count(),
     }
     return render(request, 'tela_de_perfil.html', contexto)
+
+
+
+@login_required(login_url='login')
+def alterar_foto(request):
+    aluno, criado = Aluno.objects.get_or_create(
+        usuario=request.user,
+        defaults={'name': request.user.username}
+    )
+
+    if request.method == 'POST':
+        foto = request.FILES.get('foto')
+
+        if foto:
+            if foto.size <= 5 * 1024 * 1024:
+                try:
+                    imagem = Image.open(foto)
+                    imagem.verify()
+                except (OSError, ValueError, Image.DecompressionBombError):
+                    messages.error(request, "O arquivo enviado não é uma imagem válida.")
+                else:
+                    foto.seek(0)
+                    aluno.foto = foto
+                    aluno.save()
+                    messages.success(request, "Imagem alterada com sucesso.")
+                    return redirect("configuracoes")
+            else:
+                messages.error(request, "A foto excede o limite de 5 MB.")
+        else:
+            messages.error(request, "Selecione uma foto.")
+
+    contexto = {
+        'aluno': aluno
+    }
+
+    return render(request, 'alterar_foto.html', contexto)
