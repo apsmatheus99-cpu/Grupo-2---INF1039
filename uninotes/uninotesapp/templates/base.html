@@ -11,6 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/styleMaterial.css' %}">
     <link rel="stylesheet" href="{% static 'css/barraLateral.css' %}">
+    <link rel="stylesheet" href="{% static 'css/modal_notificacoes.css' %}">
     <link rel="stylesheet" href="{% static 'css/publicarPesquisa.css' %}?v=icons-22">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     
@@ -42,13 +43,16 @@
     <div class="publicar-pesquisa">
         {% block botao_publicar %}<a href="{% url 'publicar' %}">PUBLICAR</a>{% endblock %}
         <input type="text" placeholder="Buscar por disciplina, matéria, assunto ou professor...">
-        <i class="fa-solid fa-bell icone-barra-pesquisa" style="color: rgb(64, 94, 68);" aria-hidden="true"></i>
+        <button type="button" id="abrir-modal-notificacoes" class="botao-notificacoes"><i class="fa-solid fa-bell icone-barra-pesquisa" aria-hidden="true"></i></button>
         <i class="fa-solid fa-circle-user icone-barra-pesquisa" style="color: rgb(64, 94, 68);" aria-hidden="true"></i>
     </div>
     
+    {% include 'modal_notificacoes.html' %}
 
 {% block content %}
 {% endblock %}
+
+<script src="{% static 'javascript/notificacoes.js' %}"></script>
 
 </body>
 </html>
