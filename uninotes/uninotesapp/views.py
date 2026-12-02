@@ -4,9 +4,9 @@ from django.contrib.auth import authenticate, login as fazer_login, logout as fa
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db.models import Avg, Count
-from django.http import JsonResponse
+from django.http import JsonResponse, request
 from django.views.decorators.http import require_POST
-from .models import Curso, Denuncia, Faculdade, Material, Comentario, Mensagem, Professor, Visualizacao, Avaliacao, Materiais_salvos, Aluno
+from .models import Curso, Denuncia, Faculdade, Material, Comentario, Mensagem, Professor, Visualizacao, Avaliacao, Materiais_salvos, Aluno, Notificacao
 from django.urls import reverse
 from django.http import FileResponse, Http404
 from django.utils import timezone
@@ -14,6 +14,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth import update_session_auth_hash
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
+from PIL import Image
 
 
 def login(request):
@@ -61,6 +62,8 @@ def material(request, material_id):
     minha_nota = avaliacoes.filter(usuario=request.user).values_list('avaliacao', flat=True).first()
     esta_salvo = Materiais_salvos.objects.filter(material=material, usuario=request.user).exists()
 
+    notificacoes = busca_notificacoes(request)
+
     return render(request, 'material.html', {
         'material': material,
         'opcoes_de_nota': range(1, 6),
@@ -68,7 +71,8 @@ def material(request, material_id):
         'media_avaliacoes': resumo['media'],
         'quantidade_avaliacoes': resumo['quantidade'],
         'preenchimento_estrelas': round((resumo['media'] or 0) * 20),
-        'esta_salvo': esta_salvo
+        'esta_salvo': esta_salvo,
+        'notificacoes': notificacoes
     })
 
 
@@ -92,7 +96,9 @@ def mensagens(request):
         mensagens_recebidas= Mensagem.objects.filter(remetente= contato_selecionado, destinatario= request.user)
         mensagens_conversa= (mensagens_enviadas | mensagens_recebidas).order_by('data_envio')
     contatos= User.objects.exclude(id=request.user.id)
-    return render(request, 'tela_mensagem.html', {'contatos': contatos, 'contato_selecionado': contato_selecionado, 'mensagens_conversa': mensagens_conversa})
+
+    notificacoes = busca_notificacoes(request)
+    return render(request, 'tela_mensagem.html', {'contatos': contatos, 'contato_selecionado': contato_selecionado, 'mensagens_conversa': mensagens_conversa, 'notificacoes': notificacoes})
 
     
 def esqueci_senha(request):
@@ -106,26 +112,36 @@ def inicio(request):
     if request.user.is_authenticated:
         recentes = Visualizacao.objects.filter(usuario=request.user).select_related('material').order_by('-visualizado_em')[:3]
 
-    return render(request, 'telaInicio.html', {'materiais': materiais, 'recentes': recentes})
+    notificacoes = busca_notificacoes(request)
+    return render(request, 'telaInicio.html', {'materiais': materiais, 'recentes': recentes, 'notificacoes': notificacoes})
 
 @login_required(login_url='login')
 def configuracoes(request):
-    return render(request, 'pagina_configuracoes.html')
+
+    notificacoes = busca_notificacoes(request)
+    return render(request, 'pagina_configuracoes.html', {'notificacoes': notificacoes})
 
 @login_required(login_url='login')
 def estatisticas(request):
-    return render(request, 'tela_estatistica.html')
+
+    notificacoes = busca_notificacoes(request)
+    return render(request, 'tela_estatistica.html', {'notificacoes': notificacoes})
 
 @login_required(login_url='login')
 def meus_materiais(request):
-    return render(request, 'meus materiais.html')
+
+    notificacoes = busca_notificacoes(request)
+    return render(request, 'meus materiais.html', {'notificacoes': notificacoes})
 
 @login_required(login_url='login')
 def salvos(request):
     usuario = request.user
     materiais_salvos = Materiais_salvos.objects.filter(usuario=usuario)
+
+    notificacoes = busca_notificacoes(request)
     return render(request, 'salvos.html',{
-        'materiais_salvos': materiais_salvos
+        'materiais_salvos': materiais_salvos,
+        'notificacoes': notificacoes
     })
 
 @login_required(login_url='login')
@@ -162,7 +178,8 @@ def publicar(request):
             else: 
                 messages.error(request, "O arquivo excede o tamanho permitido de 20MB.")
     
-    return render(request, 'pagina de publica.html', {'cursos': cursos, 'faculdades' : faculdades})
+    notificacoes = busca_notificacoes(request)
+    return render(request, 'pagina de publica.html', {'cursos': cursos, 'faculdades' : faculdades, 'notificacoes': notificacoes})
 
 def login_usuario(request):
     if request.method == "POST":
@@ -457,6 +474,8 @@ def perfil(request):
     usuario = request.user
     aluno = Aluno.objects.filter(usuario=usuario).select_related('curso', 'instituicao').first()
     materiais_publicados = Material.objects.filter(usuario=usuario)
+    notificacoes = busca_notificacoes(request)
+    
     contexto = {'usuario': usuario,
         'aluno': aluno,
         'curso_nome': aluno.curso.name if aluno and aluno.curso else '',
@@ -464,5 +483,50 @@ def perfil(request):
         'instituicao_nome': aluno.instituicao.name if aluno and aluno.instituicao else '',
         'materiais_publicados': materiais_publicados,
         'quantidade_publicados': materiais_publicados.count(),
+        'notificacoes': notificacoes,
     }
+
     return render(request, 'tela_de_perfil.html', contexto)
+
+
+
+@login_required(login_url='login')
+def alterar_foto(request):
+    aluno, criado = Aluno.objects.get_or_create(
+        usuario=request.user,
+        defaults={'name': request.user.username}
+    )
+
+    if request.method == 'POST':
+        foto = request.FILES.get('foto')
+
+        if foto:
+            if foto.size <= 5 * 1024 * 1024:
+                try:
+                    imagem = Image.open(foto)
+                    imagem.verify()
+                except (OSError, ValueError, Image.DecompressionBombError):
+                    messages.error(request, "O arquivo enviado não é uma imagem válida.")
+                else:
+                    foto.seek(0)
+                    aluno.foto = foto
+                    aluno.save()
+                    messages.success(request, "Imagem alterada com sucesso.")
+                    return redirect("configuracoes")
+            else:
+                messages.error(request, "A foto excede o limite de 5 MB.")
+        else:
+            messages.error(request, "Selecione uma foto.")
+
+    contexto = {
+        'aluno': aluno
+    }
+
+    return render(request, 'alterar_foto.html', contexto)
+
+@login_required(login_url='login')
+def busca_notificacoes(request):
+
+    notificacoes = Notificacao.objects.filter(usuario=request.user).order_by('-criada_em')
+
+    return notificacoes

@@ -57,3 +57,24 @@ body > div.publicar-pesquisa{
     width: 30px;
     height: 30px;
 }
+
+.publicar-pesquisa .botao-notificacoes {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #838E43;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.publicar-pesquisa .botao-notificacoes .fa-bell {
+    font-size: 20px;
+    color: white;
+    margin: 0;
+    line-height: 1;
+}
