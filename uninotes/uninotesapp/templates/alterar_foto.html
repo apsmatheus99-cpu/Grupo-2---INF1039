@@ -7,6 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alterar foto</title>
+    <link rel="stylesheet" href="{% static 'css/alterar_foto.css' %}">
 </head>
 
 <body>
@@ -16,14 +17,14 @@
 
             <div class="modal-cabecalho">
                 <h2>Alterar foto</h2>
-                <a href="{% url 'configuracoes' %}" class="fechar">X</a>
+                <!--<a href="{% url 'configuracoes' %}" class="fechar">X</a>-->
             </div>
 
             <p>Escolha uma imagem para o seu perfil.</p>
 
             {% if messages %}
                 {% for message in messages %}
-                    <p>{{ message }}</p>
+                    <p class="mensagem">{{ message }}</p>
                 {% endfor %}
             {% endif %}
 
@@ -35,12 +36,15 @@
                 {% endif %}
             </div>
 
-            <form action="{% url 'alterar_foto' %}" method="POST" enctype="multipart/form-data">
+            <form class="form-foto" action="{% url 'alterar_foto' %}" method="POST" enctype="multipart/form-data">
                 {% csrf_token %}
 
                 <input type="file" id="foto" name="foto" accept="image/*" required>
+                <div class="salvar-voltar">
+                    <button type="submit" class="salvar-foto">SALVAR FOTO</button>
 
-                <button type="submit" class="salvar-foto">Salvar Foto</button>
+                    <a href="{% url 'configuracoes' %}" class="fechar">VOLTAR</a>
+                </div>
             </form>
 
         </div>

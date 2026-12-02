@@ -1,0 +1,130 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap");
+
+* {
+  box-sizing: border-box;
+  font-family: "Montserrat", sans-serif;
+  background-color: #f7e9b2;
+}
+
+.modal-conteudo{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding-left: 50px;
+    height: 100vh;
+    background-color: white;
+    width: 40vw;
+    margin-left: 28%;
+    margin-top: 5%;
+    height: 80vh;
+    border-radius: 25px;
+    box-shadow: 3px 4px 8px rgba(0, 0, 0, 0.103);
+    padding-bottom: 20px;
+}
+
+.modal-cabecalho{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    background-color: white;
+    h2{
+        background-color: white;
+    }
+}
+
+.modal-conteudo p{
+    background-color: white;
+    font-size: 16px;
+    font-weight: 600;
+    max-width: 90%;
+    transform: translateY(-10px);
+}
+
+.campo{
+    display: flex;
+    flex-direction: row;
+    background-color: white;
+    gap: 10px;
+    label{
+        font-size: 15px;
+        background-color: white;
+        font-weight: 600;
+        padding-bottom: 5px;
+    }
+    input{
+        border-radius: 5px;
+        border: 2px solid #666666;
+        background-color: white;
+        height: 30px;
+        width: 250px;
+        margin-bottom: 10px;
+        font-size: 13px;
+        padding-left: 10px;
+    }
+    select{
+        border-radius: 5px;
+        border: 2px solid #666666;
+        background-color: white;
+        height: 30px;
+        width: 250px;
+        margin-bottom: 10px;
+        font-size: 13px;
+        padding-left: 10px;
+    }
+    select option{
+        background-color: white;
+        font-size: 13px;
+    }
+    textarea{
+        border-radius: 5px;
+        border: 2px solid #666666;
+        background-color: white;
+        height: 100px;
+        width: 250px;
+        margin-bottom: 10px;
+        font-size: 13px;
+        padding-left: 10px;
+        resize: none;
+    }
+}
+
+
+.modal-botoes{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    background-color: white;
+    .botao-salvar{
+        color:white;
+        background-color: #4F762F;
+        border-radius: 10px;
+        width: 150px;
+        height: 40px;
+        border: none;
+        font-weight: 600;
+        font-size: 14px;
+    }
+    .botao-voltar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100px;
+        height: 40px;
+        border-radius: 10px;
+        background-color: #EAE5C3;
+        color: #23370E;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+    }
+}
+
+.modal-conteudo .mensagem{
+    background-color: white;
+    color: red;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: -4px;
+    margin-bottom: -2px;
+}

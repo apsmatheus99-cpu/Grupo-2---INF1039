@@ -51,6 +51,7 @@ urlpatterns = [
     ),
     path("editar-dados/", editar_dados, name="editar_dados"),
     path("alterar-senha/", alterar_senha, name="alterar_senha"),
+    path("alterar-foto/", alterar_foto, name="alterar_foto"),
     path("material/<int:material_id>/comentarios/", criar_comentario, name="criar_comentario"),
     path("salvar-denuncia/", salvar_denuncia, name="salvar_denuncia"),
     path('material/<int:material_id>/denuncia/', modal_denuncia, name='modal_denuncia'),

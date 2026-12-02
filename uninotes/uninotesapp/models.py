@@ -28,6 +28,7 @@ class Aluno(models.Model):
     instituicao= models.ForeignKey(Faculdade, on_delete=models.PROTECT, null=True, blank=True)
     periodo= models.IntegerField(null=True, blank=True)
     sobre_voce= models.TextField(max_length=1000, blank=True, default="")
+    foto = models.FileField(upload_to="fotos_perfil/", blank=True)
 
 
     def __str__(self):

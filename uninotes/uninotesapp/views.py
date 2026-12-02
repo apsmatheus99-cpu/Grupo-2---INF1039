@@ -379,6 +379,37 @@ def editar_dados(request):
 
 
 
+@login_required(login_url="login")
+def alterar_foto(request):
+    aluno = Aluno.objects.filter(usuario=request.user).first()
+    if request.method == "POST":
+        foto = request.FILES.get("foto")
+        if foto:
+            cabecalho = foto.read(12)
+            foto.seek(0)
+            if cabecalho.startswith(b"\x89PNG\r\n\x1a\n"):
+                extensao = "png"
+            elif cabecalho.startswith(b"\xff\xd8\xff"):
+                extensao = "jpg"
+            elif cabecalho.startswith((b"GIF87a", b"GIF89a")):
+                extensao = "gif"
+            elif cabecalho[:4] == b"RIFF" and cabecalho[8:12] == b"WEBP":
+                extensao = "webp"
+            else:
+                messages.error(request, "Envie uma imagem PNG, JPEG, GIF ou WebP.")
+                return render(request, "alterar_foto.html", {"aluno": aluno})
+
+            aluno, _ = Aluno.objects.get_or_create(
+                usuario=request.user, defaults={"name": request.user.username}
+            )
+            aluno.foto.save(f"perfil.{extensao}", foto)
+            messages.success(request, "Foto alterada com sucesso.")
+            return redirect("alterar_foto")
+        messages.error(request, "Selecione uma foto.")
+
+    return render(request, "alterar_foto.html", {"aluno": aluno})
+
+
 @login_required
 def alterar_senha(request):
     if request.method == "POST":

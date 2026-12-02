@@ -20,7 +20,11 @@
 
         <div>
             <div>
-                <img src="{% static 'imagens/foto-de-avatar.png' %}" alt="Foto do perfil de Lucas Praciano Soares">
+                {% if aluno.foto %}
+                    <img src="{{ aluno.foto.url }}" alt="Foto de perfil">
+                {% else %}
+                    <img src="{% static 'imagens/foto-de-avatar.png' %}" alt="Foto de perfil">
+                {% endif %}
             </div>
 
             <div>
