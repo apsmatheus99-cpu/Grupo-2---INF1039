@@ -1,0 +1,23 @@
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'css/modal_notificacoes.css' %}">
+
+
+<div id="modal-notificacoes">
+    <div class="container-modal">
+
+        <button type="button" id="fechar-modal" class="fechar-modal">X</button>
+        <h2>Notificações</h2>
+
+        <div id="notificacoes-lista">
+            {% for notificacao in notificacoes %}
+                <div class="notificacao">
+                    <p>{{ notificacao.mensagem }}</p>
+                </div>
+            {% empty %}
+                <p>Você não possui notificações.</p>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
