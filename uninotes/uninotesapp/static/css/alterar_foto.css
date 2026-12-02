@@ -27,11 +27,11 @@ body{
   padding-top: 50px;
   h2{
     background-color: white;
-    font-size: 30px;
+    font-size: clamp(30px,2vw,40);
   }
   p{
     background-color: white;
-    font-size: 15px;
+    font-size: clamp(15px,2vw,19px);
     font-weight: 600;
     max-width: 90%;
     transform: translateY(-10px);
@@ -61,11 +61,11 @@ body{
             background-color: white;
             border: 1.5px solid #2e2e2e;
             border-radius: 5px;
-            font-size: 14px;
+            font-size: clamp(14px,2vh,17px);
             font: inherit;
             font-weight: 600;
-            width: 150px;
-            height:30px;
+            width: 15vw;
+            height:4vh;
             cursor: pointer;
             margin-bottom: 10px;
         }
