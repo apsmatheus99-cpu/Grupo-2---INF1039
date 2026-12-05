@@ -9,134 +9,92 @@
 
 {% block content %}
 
-    <div class="estatisticas">
-        <h4> SEU IMPACTO NA COMUNIDADE </h4>
-        <h1><b> ESTATÍSTICAS</b></h1>
-    
-     
-<div class="grade-estatisticas">
+<div class="estatisticas">
 
-    <div class="box">
-        <i class="fa-brands fa-leanpub"></i>
-        <div class="textos">
-            <p>MATERIAIS PUBLICADOS</p>
-            <h5>0</h5>
+    <h4>SEU IMPACTO NA COMUNIDADE</h4>
+    <h1><b>ESTATÍSTICAS</b></h1>
+
+    <div class="grade-estatisticas">
+
+        <div class="box">
+            <i class="fa-brands fa-leanpub"></i>
+            <div class="textos">
+                <p>MATERIAIS PUBLICADOS</p>
+                <h5>{{ total_materiais }}</h5>
+            </div>
         </div>
+
+        <div class="box">
+            <i class="fa-solid fa-eye"></i>
+            <div class="textos">
+                <p>VISUALIZAÇÕES</p>
+                <h5>{{ visualizacoes }}</h5>
+            </div>
+        </div>
+
+        <div class="box">
+            <i class="fa-regular fa-circle-down"></i>
+            <div class="textos">
+                <p>DOWNLOADS</p>
+                <h5>{{ downloads|default:"—" }}</h5>
+            </div>
+        </div>
+
+        <div class="box">
+            <i class="fa-solid fa-book"></i>
+            <div class="textos">
+                <p>MATERIAIS SALVOS</p>
+                <h5>{{ materiais_salvos|default:"—" }}</h5>
+            </div>
+        </div>
+
+        <div class="box">
+            <i class="fa-regular fa-heart"></i>
+            <div class="textos">
+                <p>AVALIAÇÃO MÉDIA</p>
+                <h5>{{ avaliacao_media|floatformat:1 }}</h5>
+            </div>
+        </div>
+
+        <div class="box">
+            <i class="fa-regular fa-comment"></i>
+            <div class="textos">
+                <p>COMENTÁRIOS RECEBIDOS</p>
+                <h5>{{ comentarios }}</h5>
+            </div>
+        </div>
+
+        <div class="box">
+            <i class="fa-solid fa-user-plus"></i>
+            <div class="textos">
+                <p>SEGUIDORES</p>
+                <h5>{{ seguidores|default:"—" }}</h5>
+            </div>
+        </div>
+
     </div>
 
-    <div class="box">
-        <i class="fa-solid fa-eye"></i>
-        <div class="textos">
-            <p>VISUALIZAÇÕES</p>
-            <h5>0</h5>
-        </div>
-    </div>
+    <div class="grafico-container">
 
-    <div class="box">
-        <i class="fa-regular fa-circle-down"></i>
-        <div class="textos">
-            <p>DOWNLOADS</p>
-            <h5>0</h5>
+        <div class="grafico-cabecalho">
+            <h2>MATERIAIS PUBLICADOS POR MÊS</h2>
         </div>
-    </div>
 
-    <div class="box">
-        <i class="fa-solid fa-book"></i>
-        <div class="textos">
-            <p>MATERIAIS SALVOS</p>
-            <h5>0</h5>
+        <div class="grafico">
+
+            {% for item in materiais_por_mes %}
+                <div class="mes">
+                    <div class="barra" data-total="{{ item.total }}"></div>
+                    <span></span>
+                </div>
+            {% endfor %}
+
         </div>
-    </div>
 
-    <div class="box">
-        <i class="fa-regular fa-heart"></i>
-        <div class="textos">
-            <p>AVALIAÇÃO MÉDIA</p>
-            <h5>----</h5>
-        </div>
     </div>
-
-    <div class="box">
-        <i class="fa-regular fa-comment"></i>
-        <div class="textos">
-            <p>COMENTÁRIOS RECEBIDOS</p>
-            <h5>0</h5>
-        </div>
-    </div>
-
-    <div class="box">
-        <i class="fa-solid fa-user-plus"></i>
-        <div class="textos">
-            <p>SEGUIDORES</p>
-            <h5>0</h5>
-        </div>
-    </div>
-
-    
 
 </div>
 
-
-<div class="grafico-container">
-
-    <div class="grafico-cabecalho">
-        <h2>MATERIAIS PUBLICADOS POR MÊS</h2>
-
-    </div>
-
-    <div class="grafico">
-
-        <div class="mes">
-            <div class="barra" style="height: 30%;"></div>
-            <span>Jan</span>
-        </div>
-        <div class="mes">
-            <div class="barra" style="height: 50%;"></div>
-            <span>Fev</span>
-        </div>
-        <div class="mes">
-            <div class="barra" style="height: 40%;"></div>
-            <span>Mar</span>
-        </div>
-        <div class="mes">
-            <div class="barra" style="height: 60%;"></div>
-            <span>Abr</span>
-        </div>
-        <div class="mes">
-            <div class="barra" style="height: 35%;"></div>
-            <span>Maio</span>
-        </div>
-        <div class="mes">
-            <div class="barra" style="height: 70%;"></div>
-            <span>Jun</span>
-        </div>
-        <div class="mes">
-            <div class="barra" style="height: 30%;"></div>
-            <span>Jul</span>
-        </div>
-        <div class="mes">
-            <div class="barra" style="height: 50%;"></div>
-            <span>Ago</span>
-        </div>
-        <div class="mes"> 
-            <div class="barra" style="height: 40%;"></div>
-            <span>Set</span>
-        </div>
-        <div class="mes">
-            <div class="barra" style="height: 80%;"></div>
-            <span>Out</span>
-        </div>
-        <div class="mes">
-            <div class="barra" style="height: 60%;"></div>
-            <span>Nov</span>
-        </div>
-        <div class="mes">
-            <div class="barra" style="height: 90%;"></div>
-            <span>Dez</span>
-        </div>
-
-    </div>
-
-    </div>
+<script src="{% static 'javascript/tela_estatistica.js' %}"></script>
 
 {% endblock %}

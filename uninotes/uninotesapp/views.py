@@ -15,6 +15,8 @@ from django.contrib.auth import update_session_auth_hash
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from PIL import Image
+from django.db.models.functions import TruncMonth
+import calendar
 
 
 def login(request):
@@ -123,9 +125,40 @@ def configuracoes(request):
 
 @login_required(login_url='login')
 def estatisticas(request):
+    materiais = Material.objects.filter(usuario=request.user)
+    total_materiais = materiais.count()
+    visualizacoes = Visualizacao.objects.filter(material__usuario=request.user).count()
+    comentarios = Comentario.objects.filter(material__usuario=request.user).count()
+    avaliacao_media = Avaliacao.objects.filter(material__usuario=request.user).aggregate(media=Avg('avaliacao'))['media'] or 0
+    ano_atual = timezone.now().year
 
-    notificacoes = busca_notificacoes(request)
-    return render(request, 'tela_estatistica.html', {'notificacoes': notificacoes})
+    publicacoes = materiais.filter(
+        data_publicacao__year=ano_atual).annotate(
+        mes=TruncMonth('data_publicacao')).values('mes').annotate(
+        total=Count('id')).order_by('mes')
+
+    totais_por_mes = {
+        item['mes'].month: item['total']
+        for item in publicacoes
+    }
+
+    materiais_por_mes = [
+        {
+            'mes': calendar.month_name[mes],
+            'total': totais_por_mes.get(mes, 0)
+        }
+        for mes in range(1, 13)
+    ]
+
+    contexto = {
+        'total_materiais': total_materiais,
+        'visualizacoes': visualizacoes,
+        'comentarios': comentarios,
+        'avaliacao_media': round(avaliacao_media, 1),
+        'materiais_por_mes': materiais_por_mes,
+    }
+
+    return render(request,'tela_estatistica.html',contexto)
 
 @login_required(login_url='login')
 def meus_materiais(request):
