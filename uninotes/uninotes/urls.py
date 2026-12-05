@@ -59,6 +59,8 @@ urlpatterns = [
     path('material/<int:material_id>/salvar/', salvar_material, name='salvar_material'),
     path('material/<int:material_id>/dessalvar/', dessalvar_material, name='dessalvar_material'),
     path('alterar-foto/', alterar_foto, name='alterar_foto'),
+     path('material/<int:material_id>/excluir/', excluir_material, name='excluir_material'),
+
 
 ]
 if settings.DEBUG:
