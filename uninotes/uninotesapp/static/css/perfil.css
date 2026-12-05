@@ -74,6 +74,13 @@ body > form:first-of-type input{
     font-weight: 500;
 }
 
+.sobre-voce {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    line-height: 1.5;
+}
+
 body > form:first-of-type input:focus{
     outline: none;
     border-color: #4F762F;
@@ -149,7 +156,8 @@ main > section:first-child button:hover{
 
 main > div:nth-of-type(1){
     width: 850px;
-    height: 190px;
+    min-height: 190px;
+    height: auto;
     margin-left: 80px;
     margin-top: 25px;
     padding: 25px;
