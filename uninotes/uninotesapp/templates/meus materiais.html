@@ -1,50 +1,69 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %} Materiais Salvos - UNINOTES{% endblock %}
+{% block title %} Meus Materiais - UNINOTES {% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/meus-materiais.css' %}">
+<link rel="stylesheet" href="{% static 'css/salvos.css' %}">
 {% endblock %}
-
-{% block botao_publicar %}{% endblock %}
 
 {% block content %}
 
-        <!--meus materiais-->
-        <main>
-            <section>
-                <p><small>SUA BIBLIOTECA · 1 PUBLICADO(S)</small></p>
-                <h1>MEUS MATERIAIS</h1>
-            </section>
+<main>
+    <section>
+        <p>
+            <small>SUA BIBLIOTECA · {{ quantidade_publicados }} PUBLICADO(S)</small>
+        </p>
+        <h1>MEUS MATERIAIS</h1>
+    </section>
 
-            <!-- lista dos materiais-->
-            <section>
-                <article>
-                    <div>
-                        <i class="fa-regular fa-file-powerpoint" style="color: rgb(64, 94, 68); font-size: 28px;"></i>
-                    </div>
+    <section>
+        {% for material in materiais %}
 
-                    <div>
-                        <p><small>CÁLCULO · SLIDES</small></p>
-                        <h2>FUNÇÃO</h2>
-                        
-                        <p>
-                            Por <strong>Lucas Praciano Soares</strong> · 
-                            30 de set. de 2026 · 
-                            <span>7 visualizações</span> · 
-                            <span>0 downloads</span> · 
-                            <span>★★★★★</span>
-                        </p>
-                    </div>
+        <article>
+            <div>
+                <i class="fa-regular fa-file-powerpoint"
+                   style="color: rgb(64, 94, 68); font-size: 28px;">
+                </i>
+            </div>
 
-                    <div class="botao_abrir">
-                        <button><a href="/material/">ABRIR</a></button>
-                        <button><i class="fa-solid fa-trash" style="color: rgb(142, 142, 142);"></i></button>
-                    </div>
-                </article>
-            </section>
-        </main>
+            <div>
+                <p>
+                    <small>
+                        {{ material.disciplina }} · {{ material.get_tipo_display }}
+                    </small>
+                </p>
 
+                <h2>{{ material.titulo }}</h2>
+
+                <p>
+                    Por <strong>{{ material.usuario }}</strong> ·
+                    <time>{{ material.data_publicacao|date:"d/m/Y" }}</time>
+                </p>
+            </div>
+
+            <div class="botao_abrir">
+                <button onclick="window.location.href='{% url 'material' material.id %}'">
+                    ABRIR
+                </button>
+
+                <form method="POST" action="{% url 'excluir_material' material.id %}"
+                    onsubmit="return confirm('Tem certeza que deseja excluir este material?');">
+
+                    {% csrf_token %}
+                    <button type="submit" aria-label="Excluir material">
+                        <i class="fa-solid fa-trash" style="color: rgb(142, 142, 142);"></i>
+                    </button>
+                </form>
+            </div>
+        </article>
+
+        {% empty %}
+
+        <p>Você ainda não publicou nenhum material.</p>
+
+        {% endfor %}
+    </section>
+</main>
 
 {% endblock %}
