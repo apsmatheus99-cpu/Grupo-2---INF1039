@@ -15,6 +15,8 @@ from django.contrib.auth import update_session_auth_hash
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from PIL import Image
+from django.db.models.functions import TruncMonth
+import calendar
 
 
 def login(request):
@@ -123,15 +125,49 @@ def configuracoes(request):
 
 @login_required(login_url='login')
 def estatisticas(request):
+    materiais = Material.objects.filter(usuario=request.user)
+    total_materiais = materiais.count()
+    visualizacoes = Visualizacao.objects.filter(material__usuario=request.user).count()
+    comentarios = Comentario.objects.filter(material__usuario=request.user).count()
+    avaliacao_media = Avaliacao.objects.filter(material__usuario=request.user).aggregate(media=Avg('avaliacao'))['media'] or 0
+    ano_atual = timezone.now().year
 
-    notificacoes = busca_notificacoes(request)
-    return render(request, 'tela_estatistica.html', {'notificacoes': notificacoes})
+    publicacoes = materiais.filter(
+        data_publicacao__year=ano_atual).annotate(
+        mes=TruncMonth('data_publicacao')).values('mes').annotate(
+        total=Count('id')).order_by('mes')
+
+    totais_por_mes = {
+        item['mes'].month: item['total']
+        for item in publicacoes
+    }
+
+    materiais_por_mes = [
+        {
+            'mes': calendar.month_name[mes],
+            'total': totais_por_mes.get(mes, 0)
+        }
+        for mes in range(1, 13)
+    ]
+
+    contexto = {
+        'total_materiais': total_materiais,
+        'visualizacoes': visualizacoes,
+        'comentarios': comentarios,
+        'avaliacao_media': round(avaliacao_media, 1),
+        'materiais_por_mes': materiais_por_mes,
+    }
+
+    return render(request,'tela_estatistica.html',contexto)
 
 @login_required(login_url='login')
 def meus_materiais(request):
-
     notificacoes = busca_notificacoes(request)
-    return render(request, 'meus materiais.html', {'notificacoes': notificacoes})
+    
+    materiais= Material.objects.filter(usuario=request.user)
+    contexto={'notificacoes': notificacoes, 'materiais': materiais, 'quantidade_publicados': materiais.count()}
+    return render(request, 'meus materiais.html', contexto)
+
 
 @login_required(login_url='login')
 def salvos(request):
@@ -353,7 +389,10 @@ def editar_dados(request):
         curso_id= request.POST.get('curso')
         instituicao= request.POST.get('instituicao')
         periodo= request.POST.get('periodo')
-        sobre_voce=request.POST.get('sobre_voce')
+       sobre_voce=request.POST.get('sobre_voce', '').strip()
+        if len(sobre_voce) > 100:
+            messages.error(request, "O campo 'Sobre você' deve ter no máximo 100 caracteres.")
+            return redirect('editar_dados')
         if not periodo or not periodo.isdecimal() or int(periodo)<=0:
             messages.error(request, "Informe um periodo valido")
         elif nome_completo and curso_id and instituicao and periodo: 
@@ -530,3 +569,11 @@ def busca_notificacoes(request):
     notificacoes = Notificacao.objects.filter(usuario=request.user).order_by('-criada_em')
 
     return notificacoes
+
+@login_required(login_url='login')
+@require_POST
+def excluir_material(request, material_id):
+    material = get_object_or_404(Material, id=material_id, usuario=request.user)
+    material.delete()
+    messages.success(request, "Material excluído com sucesso.")
+    return redirect('meus_materiais')
