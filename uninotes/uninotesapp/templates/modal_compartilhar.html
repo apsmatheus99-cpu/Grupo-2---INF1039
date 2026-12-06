@@ -1,23 +1,27 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Compartilhar</title>
-    <link rel="stylesheet" href="../static/css/modal_compartilhar.css">
-</head>
-<body>
-    <main class = "container">
-        <h2>COMPARTILHE O MATERIAL</h2>
-        <H4>Compartilhe este material com seus colegas!</H4>
-        <div class = "botao1">
-            <button type="submit">Copiar link</button>
-        </div>
-        <div class = "botao2">
-            <button type="submit">Compartilhar pelo WhatsApp</button>
-        </div>
+{% load static %}
 
-    </main>
-</body>
-</html>
-</html>
+<link rel="stylesheet" href="{% static 'css/modal_compartilhar.css' %}">
+
+<div id="modal-compartilhar" class="modal-compartilhar">
+    <div class="conteudo-modal-compartilhar" role="dialog"
+         aria-modal="true" aria-labelledby="titulo-compartilhar">
+
+        <button type="button" id="fechar-modal-compartilhar"
+                class="fechar-modal-compartilhar"
+                aria-label="Fechar">×</button>
+
+        <h2 id="titulo-compartilhar">COMPARTILHE O MATERIAL</h2>
+        <p>Compartilhe este material com seus colegas!</p>
+
+        <button type="button" id="copiar-link">
+            Copiar link
+        </button>
+
+        <button type="button" id="compartilhar-whatsapp">
+            Compartilhar pelo WhatsApp
+        </button>
+
+        <p id="mensagem-compartilhar" role="status"
+           aria-live="polite"></p>
+    </div>
+</div>
