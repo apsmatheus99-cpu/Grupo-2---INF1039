@@ -129,9 +129,12 @@ def estatisticas(request):
 
 @login_required(login_url='login')
 def meus_materiais(request):
-
     notificacoes = busca_notificacoes(request)
-    return render(request, 'meus materiais.html', {'notificacoes': notificacoes})
+    
+    materiais= Material.objects.filter(usuario=request.user)
+    contexto={'notificacoes': notificacoes, 'materiais': materiais, 'quantidade_publicados': materiais.count()}
+    return render(request, 'meus materiais.html', contexto)
+
 
 @login_required(login_url='login')
 def salvos(request):
@@ -353,7 +356,10 @@ def editar_dados(request):
         curso_id= request.POST.get('curso')
         instituicao= request.POST.get('instituicao')
         periodo= request.POST.get('periodo')
-        sobre_voce=request.POST.get('sobre_voce')
+       sobre_voce=request.POST.get('sobre_voce', '').strip()
+        if len(sobre_voce) > 100:
+            messages.error(request, "O campo 'Sobre você' deve ter no máximo 100 caracteres.")
+            return redirect('editar_dados')
         if not periodo or not periodo.isdecimal() or int(periodo)<=0:
             messages.error(request, "Informe um periodo valido")
         elif nome_completo and curso_id and instituicao and periodo: 
@@ -530,3 +536,11 @@ def busca_notificacoes(request):
     notificacoes = Notificacao.objects.filter(usuario=request.user).order_by('-criada_em')
 
     return notificacoes
+
+@login_required(login_url='login')
+@require_POST
+def excluir_material(request, material_id):
+    material = get_object_or_404(Material, id=material_id, usuario=request.user)
+    material.delete()
+    messages.success(request, "Material excluído com sucesso.")
+    return redirect('meus_materiais')
