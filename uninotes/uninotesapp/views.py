@@ -389,7 +389,7 @@ def editar_dados(request):
         curso_id= request.POST.get('curso')
         instituicao= request.POST.get('instituicao')
         periodo= request.POST.get('periodo')
-       sobre_voce=request.POST.get('sobre_voce', '').strip()
+        sobre_voce=request.POST.get('sobre_voce', '').strip()
         if len(sobre_voce) > 100:
             messages.error(request, "O campo 'Sobre você' deve ter no máximo 100 caracteres.")
             return redirect('editar_dados')
