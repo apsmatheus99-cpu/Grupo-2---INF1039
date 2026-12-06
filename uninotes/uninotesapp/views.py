@@ -44,11 +44,17 @@ def material(request, material_id):
     if request.method == 'POST' and 'nota' in request.POST:
         nota = request.POST['nota']
         if nota in ('1', '2', '3', '4', '5'):
-            Avaliacao.objects.update_or_create(
+            avaliacao, criada = Avaliacao.objects.update_or_create(
                 material=material,
                 usuario=request.user,
                 defaults={'avaliacao': int(nota)},
             )
+            if criada and material.usuario != request.user:
+                Notificacao.objects.create(
+                    usuario=material.usuario,
+                    titulo='avaliacao',
+                    mensagem=f'{request.user.username} avaliou seu material "{material.titulo}" com nota {nota}.'
+                )
         return redirect('material', material_id=material.id)
 
     Visualizacao.objects.update_or_create(
@@ -297,6 +303,12 @@ def criar_comentario(request, material_id):
         comentario.criado_em
     ).strftime("%d/%m/%Y %H:%M")
 
+    if material.usuario != request.user:
+        Notificacao.objects.create(
+            usuario=material.usuario,
+            titulo='comentario',
+            mensagem=f'{request.user.username} comentou no seu material "{material.titulo}".'
+        )
 
     return JsonResponse({
         "id": comentario.id,
@@ -356,7 +368,7 @@ def editar_dados(request):
         curso_id= request.POST.get('curso')
         instituicao= request.POST.get('instituicao')
         periodo= request.POST.get('periodo')
-       sobre_voce=request.POST.get('sobre_voce', '').strip()
+        sobre_voce=request.POST.get('sobre_voce', '').strip()
         if len(sobre_voce) > 100:
             messages.error(request, "O campo 'Sobre você' deve ter no máximo 100 caracteres.")
             return redirect('editar_dados')
