@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="{% static 'css/responsivo.css' %}">
     <title>Uninotes - Login</title>
 </head>
-<body class="pagina-login">
+<body>
     <main class = "container">
         <form method="POST" action="{% url 'login_usuario' %}">
             {% csrf_token %}

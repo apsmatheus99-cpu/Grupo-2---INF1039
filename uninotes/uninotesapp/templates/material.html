@@ -3,9 +3,8 @@
 
 {% block content %}
 
-    <div class="volte-aos-materiais">
-        <button><p>Voltar aos materiais</p></button>
-    </div>
+<div class="volte-aos-materiais">
+        <button><p>Voltar aos materiais</p></button></div>
     <div class="material">
 
         <div class="categorias">
@@ -17,29 +16,6 @@
         <div class="titulo-material">
             <h1>{{ material.titulo }}</h1>
         </div>
-
-        <div class="autor-material">
-            {% if autor.foto %}
-                <img src="{{ autor.foto.url }}" alt="Foto do autor">
-            {% else %}
-                <img src="{% static 'imagens/foto-de-avatar.png' %}" alt="Foto padrão">
-            {% endif %}
-            <p><b>POR:</b>{{ autor.name }} - {{ autor.curso|default_if_none:"" }}</p>
-            {% if request.user != material.usuario %}
-                <form method="POST" action="{% if esta_seguindo %}{% url 'deixar_de_seguir' material.id %}{% else %}{% url 'seguir_aluno' material.id %}{% endif %}">
-                    {% csrf_token %}
-
-                    <button type="submit" class="botao-seguir {% if esta_seguindo %}seguindo{% endif %}" id="botao-seguir">
-                        {% if esta_seguindo %}
-                            SEGUINDO
-                        {% else %}
-                            SEGUIR
-                        {% endif %}
-                    </button>
-                </form>
-            {% endif %}
-        </div>
-
 
         <dl class="prof-curso-instituicao-data">
             <div>

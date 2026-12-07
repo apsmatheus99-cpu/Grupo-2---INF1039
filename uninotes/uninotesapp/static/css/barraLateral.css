@@ -57,8 +57,6 @@
     text-decoration: none;
 }
 
-.barraLateral .logo-titulo b { font-weight: inherit; }
-
 .barraLateral a b,
 .barraLateral button b{
     font-weight: 700;

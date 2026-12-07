@@ -163,7 +163,7 @@ body{
     }
 }
 
-@media (max-width: 600px){
+@media (max-width: 900px){
     .input-group{
         grid-template-columns: minmax(0, 1fr);
     }

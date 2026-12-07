@@ -6,23 +6,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     botaoAbrir.addEventListener('click', function () {
         modal.classList.add('ativo');
-        botaoFechar.focus();
     });
 
-    function fecharModal() {
+    botaoFechar.addEventListener('click', function () {
         modal.classList.remove('ativo');
-        botaoAbrir.focus();
-    }
-
-    botaoFechar.addEventListener('click', fecharModal);
-    modal.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape') {
-            fecharModal();
-        } else if (event.key === 'Tab') {
-            event.preventDefault();
-        }
     });
 
 });
-    
-

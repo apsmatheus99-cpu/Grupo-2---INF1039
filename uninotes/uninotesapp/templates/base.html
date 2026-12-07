@@ -2,48 +2,57 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta charset="UTF-8">
     <title>{% block title %}UNINOTES{% endblock %}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400&display=swap" rel="stylesheet">
-    {% block css_padrao %}<link rel="stylesheet" href="{% static 'css/styleMaterial.css' %}">{% endblock %}
+    <link rel="stylesheet" href="{% static 'css/styleMaterial.css' %}">
     <link rel="stylesheet" href="{% static 'css/barraLateral.css' %}">
-    <link rel="stylesheet" href="{% static 'css/publicarPesquisa.css' %}">
     <link rel="stylesheet" href="{% static 'css/modal_notificacoes.css' %}">
-    
+    <link rel="stylesheet" href="{% static 'css/publicarPesquisa.css' %}?v=icons-22">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     
-    <link rel="stylesheet" href="{% static 'css/modal_notificacoes.css' %}">
     {% block extra_css %}
     {% endblock %}
-    <link rel="stylesheet" href="{% static 'css/responsivo.css' %}?v=3">
+    <link rel="stylesheet" href="{% static 'css/responsivo.css' %}">
 </head>
 
 
-<body class="app-uninotes">
+<body>
 
-{% include 'menu_principal.html' %}
+<section class="barraLateral">
+        <div class="logo-titulo">
+            <img src="{% static 'imagens/Logo Uninotes.png' %}">
+            <h2><b>UNINOTES</b></h2>
+        </div>
+        <div class="botao-inicio">
+            <a href="{% url 'inicio' %}"><img src="{% static 'imagens/icone casa.png' %}"><b>INÍCIO</b></a>
+        </div>
+
+        <a href="{% url 'meus_materiais' %}"><img src="{% static 'imagens/documentos-google.png' %}"><b>MEUS MATERIAIS</b></a>
+        <a href="{% url 'salvos' %}"><img src="{% static 'imagens/salvar.png' %}"><b>SALVOS</b></a>
+        <a href="{% url 'mensagens' %}"><img src="{% static 'imagens/balao-de-bate-papo.png' %}"><b>MENSAGENS</b></a>
+        <a href="{% url 'estatisticas' %}"><img src="{% static 'imagens/estatistica.png' %}"><b>ESTATÍSTICAS</b></a>
+        <a href="{% url 'perfil' %}"><img src="{% static 'imagens/usuario.png' %}"><b>PERFIL</b></a>
+        <a href="{% url 'configuracoes' %}"><img src="{% static 'imagens/configuracao.png' %}"><b>CONFIGURAÇÕES</b></a>
+    </section>
 
     <div class="publicar-pesquisa">
-        {% block botao_publicar %}<a class="botao-publicar" href="{% url 'publicar' %}">PUBLICAR</a>{% endblock %}
-        <input type="text" aria-label="Buscar por disciplina, matéria, assunto ou professor" placeholder="Buscar materiais">
-        <button type="button" id="abrir-modal-notificacoes" class="botao-notificacoes" aria-label="Notificações" aria-haspopup="dialog" aria-controls="modal-notificacoes">
-            <i class="fa-solid fa-bell" aria-hidden="true"></i>
-        </button>
-        <i class="fa-solid fa-circle-user icone-barra-pesquisa" aria-hidden="true"></i>
+        {% block botao_publicar %}<a href="{% url 'publicar' %}">PUBLICAR</a>{% endblock %}
+        <input type="text" placeholder="Buscar por disciplina, matéria, assunto ou professor...">
+        <button type="button" id="abrir-modal-notificacoes" class="botao-notificacoes"><i class="fa-solid fa-bell icone-barra-pesquisa" aria-hidden="true"></i></button>
+        <i class="fa-solid fa-circle-user icone-barra-pesquisa" style="color: rgb(64, 94, 68);" aria-hidden="true"></i>
     </div>
     
     {% include 'modal_notificacoes.html' %}
 
-<div class="conteudo-uninotes">
 {% block content %}
 {% endblock %}
 
-</div>
-    {% include 'modal_notificacoes.html' %}
-    <script src="{% static 'javascript/notificacoes.js' %}" defer></script>
+<script src="{% static 'javascript/notificacoes.js' %}"></script>
+
 </body>
 </html>

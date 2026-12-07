@@ -1,15 +1,25 @@
-{% extends 'base.html' %}
 {% load static %}
-
-{% block title %}UNINOTES-Materiais Acadêmicos{% endblock %}
-
-{% block css_padrao %}{% endblock %}
-
-{% block extra_css %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UNINOTES-Materiais Acadêmicos</title>
     <link rel="stylesheet" href="{% static 'css/styleInicio.css' %}">
-{% endblock %}
+    <link rel="stylesheet" href="{% static 'css/barraLateral.css' %}">
+    <link rel="stylesheet" href="{% static 'css/publicarPesquisa.css' %}?v=icons-22">
+    <link rel="stylesheet" href="{% static 'css/responsivo.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <div class="publicar-pesquisa">
+        <a href="/publicar/">PUBLICAR</a>
+        <input type="text" placeholder="Buscar por disciplina, matéria, assunto ou professor...">
+        <i class="fa-solid fa-bell icone-barra-pesquisa" style="color: rgb(64, 94, 68);" aria-hidden="true"></i>
+        <i class="fa-solid fa-circle-user icone-barra-pesquisa" style="color: rgb(64, 94, 68);" aria-hidden="true"></i>
+    </div>
 
-{% block content %}
+
     <section class="inicio">
         <!--<button>PUBLICAR</button>--->
         <div class="pesquisa">
@@ -17,10 +27,11 @@
         <h1><b>ENCONTRE O MATERIAL CERTO<br>
         PARA ESTUDAR MELHOR</b></h1>
         <p>Resumos, exercícios e anotações compartilhados por estudantes de várias universidades.</p>
-        <div class="pesquisa-busca">
-            <input type="text" id="barraPesquisa" aria-label="Buscar material" placeholder="Qual conteúdo você procura?">
-            <button id="botaoBuscar">BUSCAR</button>
-        </div>
+        <input 
+            type="text" 
+            id="barraPesquisa"
+            placeholder="Qual conteúdo você procura? ">
+        <button id="botaoBuscar">BUSCAR</button>
         </div>
     </section>
     <div class="materiais-recomendados">
@@ -99,5 +110,37 @@
 
         </div>
     </div>
+
+
+    <section class="barraLateral">
+        <div class="logo-titulo">
+        <img src="{% static 'imagens/Logo Uninotes.png' %}">
+        <h2><b>UNINOTES</b></h2>
+        </div>
+            <div class="botao-inicio">
+                <a href="">
+                    <img src="{% static 'imagens/icone casa.png' %}"><b>INÍCIO</b>
+                </a>
+            </div>
+            <a href="/materiais/">
+            <img src="{% static 'imagens/documentos-google.png' %}"><b>MEUS MATERIAIS</b>
+            </a>
+            <a href="/salvos/">
+            <img src="{% static 'imagens/salvar.png' %}"><b>SALVOS</b>
+            </a>
+            <a href="/mensagens/">
+            <img src="{% static 'imagens/balao-de-bate-papo.png' %}"><b>MENSAGENS</b>
+            </a>
+            <a href="/estatisticas/">
+            <img src="{% static 'imagens/estatistica.png' %}"><b>ESTATÍSTICAS</b>
+            </a>
+            <a href="/perfil/">
+            <img src="{% static 'imagens/usuario.png' %}"><b>PERFIL</b>
+            </a>
+            <a href="/configuracoes/">
+            <img src="{% static 'imagens/configuracao.png' %}"><b>CONFIGURAÇÕES</b>
+            </a>
+    </section>
     <script src="{% static 'javascript/inicio.js' %}"></script>
-{% endblock %}
+</body>
+</html>

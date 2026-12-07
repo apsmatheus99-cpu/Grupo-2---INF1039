@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
 *{
     box-sizing: border-box;
     font-family: "Montserrat", sans-serif;
@@ -10,6 +12,74 @@ body{
     font-weight: 700;
     background-color: #FFEBA6;
 }
+
+.publicar-pesquisa {
+    position: fixed;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    background-color: #FFEBA6;
+    margin-left: 255px;
+    width: 100%;
+    height: 70px;
+    border-bottom: 1px solid #b3c7b9;
+    margin-top: -100px;
+    gap: 20px;
+    padding-left: 20px;
+
+
+    }
+
+    .publicar-pesquisa a{
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 110px;
+        height: 30px;
+        color: white;
+        background-color: #4F762F;
+        border: none;
+        border-radius: 100px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .publicar-pesquisa a:hover{
+        background-color: #5a7f35;
+    }
+
+    input{
+        border-radius: 50px;
+        border:1px solid #636363;
+        height: 45px;
+        width: 670px;
+        font-size: 12px;
+        color:#556b5c;
+        font-weight: 500;
+        padding-left: 20px;
+    }
+
+    img{
+        width: 30px;
+        height: 30px;
+    }
+
+    .a {
+        display: inline-flex;
+        background-color:#4F762F;
+        color: white;
+        border-radius: 50px;
+        height: 35px;
+        width: 140px;
+        font-size: 13px;
+        font-weight: 600;
+        border: none;
+        text-decoration: none;
+    }
+    a:hover {
+        background-color: #5a7f35;}
 
 .inicio{
     margin-top: 100px;
@@ -83,6 +153,119 @@ body{
 
 
 
+.barraLateral {
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    justify-content: left;
+    top: 0;
+    left: 0;
+    background-color: #838E43;
+    color: white;
+    width: 250px;
+    height: 100vh;
+    margin: 0;
+}
+
+.logo-titulo{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 10px;
+    margin-top: 10px;
+}
+.barraLateral .logo-titulo h2{
+    color: #fff;
+    margin: 0;
+    padding-left: 0;
+    font-size: 25px;
+    font-weight: 900;
+}
+.logo-titulo img{
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+}
+.barraLateral h2{
+    font-size: 20px;
+    padding-left: 10px;
+}
+.barraLateral img{
+    width: 40px;
+    height: 40px;
+}
+.barraLateral a img,
+.barraLateral button img{
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.barraLateral a{
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    color:white;
+    background-color: #838E43;
+    border: none;
+    width: 220px;
+    margin-top: 20px;
+    margin-left: 10px;
+    font-size: 15px;
+    border-radius: 7px;
+    height: 40px;
+    text-decoration: none;
+}
+.barraLateral a:hover{
+    background-color: #a0ad56;
+}
+
+.barraLateral button{
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color:white;
+    background-color: #838E43;
+    border: none;
+    width: 220px;
+    margin-top: 20px;
+    margin-left: 10px;
+    font-size: 15px;
+    border-radius: 7px;
+    height: 40px;
+}
+.barraLateral button:hover{
+    background-color: #a0ad56;
+}
+
+.botao-inicio{
+    display: flex;
+}
+.botao-inicio a{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 10px;
+    text-align: left;
+}
+.botao-inicio img{
+    width: 16px;
+    height: 16px;
+}
+.botao-meusMateriais button{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px;
+    text-align: left;
+}
+.botao-meusMateriais img{
+    width: 16px;
+    height: 16px;
+}
 .materiais-recomendados{
     margin-top: 40px;
     margin-left: 300px ;

@@ -7,10 +7,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alterar foto</title>
-    <link rel="stylesheet" href="{% static 'css/formularios-conta.css' %}">
+    <link rel="stylesheet" href="{% static 'css/alterar_foto.css' %}">
 </head>
 
-<body class="pagina-conta">
+<body>
 
     <div class="modal-alterar-foto">
         <div class="modal-conteudo">
@@ -32,16 +32,19 @@
                 {% if aluno.foto %}
                     <img src="{{ aluno.foto.url }}" alt="Foto de perfil">
                 {% else %}
-                    <img src="{% static 'imagens/foto-de-avatar.png' %}" alt="Foto de perfil">
+                    <img src="{% static 'imagens/perfil-de-usuario.png' %}" alt="Foto de perfil">
                 {% endif %}
             </div>
 
             <form class="form-foto" action="{% url 'alterar_foto' %}" method="POST" enctype="multipart/form-data">
                 {% csrf_token %}
 
-                <input type="file" id="foto" name="foto" accept="image/jpeg,image/png,image/webp,image/gif" required>
+                <input type="file" id="foto" name="foto" accept="image/*" required>
+                <div class="salvar-voltar">
+                    <button type="submit" class="salvar-foto">SALVAR FOTO</button>
 
-                <button type="submit" class="salvar-foto">SALVAR</button>
+                    <a href="{% url 'configuracoes' %}" class="fechar">VOLTAR</a>
+                </div>
             </form>
 
         </div>

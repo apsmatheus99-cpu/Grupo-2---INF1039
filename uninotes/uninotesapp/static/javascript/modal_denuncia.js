@@ -8,28 +8,24 @@
         return;
     }
 
-    function fecharModal() {
-        modal.classList.remove("ativo");
-        abrir.focus();
-    }
-
     abrir.addEventListener("click", function (evento) {
         evento.preventDefault();
         modal.classList.add("ativo");
-        fechar.focus();
     });
 
-    fechar.addEventListener("click", fecharModal);
+    fechar.addEventListener("click", function () {
+        modal.classList.remove("ativo");
+    });
 
     modal.addEventListener("click", function (evento) {
         if (evento.target === modal) {
-            fecharModal();
+            modal.classList.remove("ativo");
         }
     });
 
     document.addEventListener("keydown", function (evento) {
-        if (evento.key === "Escape" && modal.classList.contains("ativo")) {
-            fecharModal();
+        if (evento.key === "Escape") {
+            modal.classList.remove("ativo");
         }
     });
 })();
