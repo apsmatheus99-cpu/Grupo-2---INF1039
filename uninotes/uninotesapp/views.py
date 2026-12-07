@@ -46,11 +46,17 @@ def material(request, material_id):
     if request.method == 'POST' and 'nota' in request.POST:
         nota = request.POST['nota']
         if nota in ('1', '2', '3', '4', '5'):
-            Avaliacao.objects.update_or_create(
+            avaliacao, criada = Avaliacao.objects.update_or_create(
                 material=material,
                 usuario=request.user,
                 defaults={'avaliacao': int(nota)},
             )
+            if criada and material.usuario != request.user:
+                Notificacao.objects.create(
+                    usuario=material.usuario,
+                    titulo='avaliacao',
+                    mensagem=f'{request.user.username} avaliou seu material "{material.titulo}" com nota {nota}.'
+                )
         return redirect('material', material_id=material.id)
 
     Visualizacao.objects.update_or_create(
@@ -330,6 +336,12 @@ def criar_comentario(request, material_id):
         comentario.criado_em
     ).strftime("%d/%m/%Y %H:%M")
 
+    if material.usuario != request.user:
+        Notificacao.objects.create(
+            usuario=material.usuario,
+            titulo='comentario',
+            mensagem=f'{request.user.username} comentou no seu material "{material.titulo}".'
+        )
 
     return JsonResponse({
         "id": comentario.id,
