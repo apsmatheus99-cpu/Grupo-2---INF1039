@@ -39,7 +39,14 @@
 
             <h5 class="separador"> ------------------------ OU  ------------------------ </h5>
 
-            <button type="button" class="continuar">CONTINUAR COM GOOGLE</button>
+           <div class="cadastro-google">
+                <form method="post" action="{% url 'google_login' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="continuar">
+                        CADASTRAR COM GOOGLE
+                    </button>
+                </form>
+            </div>
 
             <div class = "register-link">
                 <p> Ainda não tem conta? <a href="/cadastro/"> Criar conta</a> </p>
