@@ -5,7 +5,7 @@
     font-family: "Montserrat", sans-serif;
 }
 
-input{
+main input{
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 }
 
@@ -74,30 +74,6 @@ body{
     border-color: #4F762F;
 }
 
-body > div:nth-of-type(2){
-    position: fixed;
-    z-index: 3;
-    top: 15px;
-    right: 30px;
-    display: flex;
-    gap: 10px;
-}
-
-body > div:nth-of-type(2) button{
-    background-color: #838E43;
-    color: white;
-    border: none;
-    border-radius: 50px;
-    height: 40px;
-    padding: 0 15px;
-    font-size: 12px;
-    cursor: pointer;
-}
-
-body > div:nth-of-type(2) button:hover{
-    background-color: #6f7938;
-}
-
 main{
     margin-left: 250px;
     padding-top: 110px;
@@ -164,39 +140,6 @@ main select:focus{
     border-color: #4F762F;
 }
 
-#descrição{
-    height: 90px;
-    padding-top: 10px;
-}
-
-main label[for="arquivo"]{
-    height: 150px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    border: 2px dashed #838E43;
-    border-radius: 12px;
-    background-color: #fff9d6;
-    cursor: pointer;
-}
-
-main label[for="arquivo"]:hover{
-    background-color: #fff4b6;
-}
-
-main label[for="arquivo"] p{
-    color: #4F762F;
-    margin: 5px;
-    font-size: 14px;
-}
-
-main label[for="arquivo"] p:last-child{
-    color: #636363;
-    font-size: 11px;
-    font-weight: 400;
-}
-
 #arquivo{
     width: 100%;
     margin-top: 10px;
@@ -222,88 +165,26 @@ main button[type="submit"]:hover{
     background-color: #3f6126;
 }
 
-.barraLateral{
-    position: fixed;
-    top: 0;
-    left: 0;
-    background-color: #838E43;
-    color: white;
-    width: 250px;
-    height: 100vh;
-    margin: 0;
-}
+@media (min-width: 768px) and (aspect-ratio < 1/1) {
+    .publicacao > form > div {
+        margin-bottom: 1.5rem;
+    }
 
-.logo-titulo{
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-left: 10px;
-    margin-top: 10px;
-}
+    .publicacao label,
+    .publicacao :is(input, select) {
+        font-size: 0.9375rem;
+    }
 
-.barraLateral .logo-titulo h2{
-    color: #fff;
-    margin: 0;
-    font-size: 25px;
-    font-weight: 900;
-}
+    .publicacao :is(input, select, button[type="submit"]) {
+        min-height: 3.25rem;
+    }
 
-.logo-titulo img{
-    width: 50px;
-    height: 50px;
-    border-radius: 10px;
-}
+    .publicacao #arquivo {
+        display: block;
+        padding-block: 0.75rem;
+    }
 
-.barraLateral h2{
-    font-size: 20px;
-    padding-left: 10px;
-}
-
-.barraLateral img{
-    width: 40px;
-    height: 40px;
-}
-
-.barraLateral button{
-    display: block;
-    color: white;
-    background-color: #838E43;
-    border: none;
-    width: 220px;
-    margin-top: 20px;
-    margin-left: 10px;
-    font-size: 15px;
-    border-radius: 7px;
-    height: 40px;
-    cursor: pointer;
-}
-
-.barraLateral button:hover{
-    background-color: #6f7938;
-}
-
-.botao-inicio button{
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 0 10px;
-    text-align: left;
-}
-
-.botao-inicio img{
-    width: 20px;
-    height: 20px;
-}
-
-.botao-meusMateriais button{
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 0 10px;
-    text-align: left;
-}
-
-.botao-meusMateriais img{
-    width: 16px;
-    height: 16px;
+    .publicacao button[type="submit"] {
+        font-size: 1rem;
+    }
 }

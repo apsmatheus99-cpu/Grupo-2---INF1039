@@ -21,7 +21,8 @@
     position: relative;
     width: 350px;
     max-width: 100%;
-    max-height: calc(100vh - 30px);
+    max-height: calc(100dvh - 30px);
+    overflow: auto;
     padding: 25px;
     background-color: white;
     border-radius: 12px;

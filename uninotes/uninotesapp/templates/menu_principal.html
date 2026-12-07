@@ -1,0 +1,17 @@
+{% load static %}
+<nav class="barraLateral" aria-label="Menu principal">
+        <div class="logo-titulo">
+            <img src="{% static 'imagens/Logo Uninotes.png' %}" alt="">
+            <h2><b>UNINOTES</b></h2>
+        </div>
+        <div class="botao-inicio">
+            <a href="{% url 'inicio' %}" aria-label="INÍCIO" title="INÍCIO"><img src="{% static 'imagens/icone casa.png' %}" alt=""><b>INÍCIO</b></a>
+        </div>
+
+        <a href="{% url 'meus_materiais' %}" aria-label="MEUS MATERIAIS" title="MEUS MATERIAIS"><img src="{% static 'imagens/documentos-google.png' %}" alt=""><b>MEUS MATERIAIS</b></a>
+        <a href="{% url 'salvos' %}" aria-label="SALVOS" title="SALVOS"><img src="{% static 'imagens/salvar.png' %}" alt=""><b>SALVOS</b></a>
+        <a href="{% url 'mensagens' %}" aria-label="MENSAGENS" title="MENSAGENS"><img src="{% static 'imagens/balao-de-bate-papo.png' %}" alt=""><b>MENSAGENS</b></a>
+        <a href="{% url 'estatisticas' %}" aria-label="ESTATÍSTICAS" title="ESTATÍSTICAS"><img src="{% static 'imagens/estatistica.png' %}" alt=""><b>ESTATÍSTICAS</b></a>
+        <a href="{% url 'perfil' %}" aria-label="PERFIL" title="PERFIL"><img src="{% static 'imagens/usuario.png' %}" alt=""><b>PERFIL</b></a>
+        <a href="{% url 'configuracoes' %}" aria-label="CONFIGURAÇÕES" title="CONFIGURAÇÕES"><img src="{% static 'imagens/configuracao.png' %}" alt=""><b>CONFIGURAÇÕES</b></a>
+    </nav>
