@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %} Perfil - UNINOTES {% endblock %}
+{% block title %} Perfil - UNINOTES{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/perfil.css' %}">
@@ -9,79 +9,71 @@
 
 {% block content %}
 
-<main>
 
-    <section>
-        <p>SUA VIDA ACADÊMICA</p>
-        <h1>MEU PERFIL</h1>
+    <main class="perfil">
 
-        <button type="button"
-            data-url="{% url 'editar_dados' %}"
-            onclick="window.location.href = this.dataset.url">
-            EDITAR PERFIL
-        </button>
-    </section>
-
-    <div>
-        <div>
-            {% if aluno.foto %}
-                <img src="{{ aluno.foto.url }}" alt="Foto de perfil">
-            {% else %}
-                <img src="{% static 'imagens/foto-de-avatar.png' %}" alt="Foto de perfil">
-            {% endif %}
-        </div>
+        <section>
+            <p>SUA VIDA ACADÊMICA</p>
+            <h1>MEU PERFIL</h1>
+            <button type="button">EDITAR PERFIL</button>
+        </section>
 
         <div>
-            <h2>{{ aluno.name|default:usuario.username }}</h2>
-
-            <p>{{ curso_nome|default:"Curso não informado" }}</p>
-
-            <p>
-                {% if periodo %}
-                    {{ periodo }}º período
+            <div>
+                {% if aluno.foto %}
+                    <img src="{{ aluno.foto.url }}" alt="Foto de perfil">
                 {% else %}
-                    Período não informado
+                    <img src="{% static 'imagens/foto-de-avatar.png' %}" alt="Foto de perfil">
                 {% endif %}
-            </p>
+            </div>
 
-            <p>{{ instituicao_nome|default:"Instituição não informada" }}</p>
-
-            <p>{{ usuario.email }}</p>
-
-            {% if aluno.sobre_voce %}
-                <p class="sobre-voce">
-                    {{ aluno.sobre_voce|truncatechars:200 }}
-                </p>
-            {% endif %}
+            <div>
+                <h2>{{ aluno.name|default:aluno.usuario.username }}</h2>
+                <p>{{ curso_nome|default:"Curso não informado" }}</p>
+                
+                <p>{% if periodo %}
+                    {{ periodo }}º período
+                    {% else %}
+                        Período não informado
+                    {% endif %}</p>
+                <p>{{ instituicao_nome|default:"Instituição não informada" }}</p>
+                <p>{{ aluno.usuario.email }}</p>
+                {% if aluno.sobre_voce %}
+                    <p class="sobre-voce">{{ aluno.sobre_voce|truncatechars:200 }}</p>
+                {% endif %}
+            </div>
         </div>
-    </div>
 
-    <div>
-        <div>
-            <h2>{{ quantidade_publicados }}</h2>
-            <p>Materiais publicados</p>
-        </div>
-
-        <div>
-            <h2>{{ quantidade_salvos }}</h2>
-            <p>Materiais salvos</p>
-        </div>
 
         <div>
-            <h2>0</h2>
-            <p>Seguidores</p>
+
+            <div>
+                <h2>{{ quantidade_publicados }}</h2>
+                <p>Materiais publicados</p>
+            </div>
+
+            <div>
+                <h2>{{ quantidade_salvos }}</h2>
+                <p>Materiais salvos</p>
+            </div>
+
+            <div>
+                <h2>{{ quantidade_seguidores }}</h2>
+                <p>Seguidores</p>
+            </div>
+
         </div>
-    </div>
 
-    <section>
-        <h2>SEUS MATERIAIS</h2>
-        <h3>MATERIAIS PUBLICADOS</h3>
-    </section>
+        <section>
+            <h2>SEUS MATERIAIS</h2>
+            <h3>MATERIAIS PUBLICADOS</h3>
+        </section>
 
-    <section>
-        <h2>Seguindo (0)</h2>
-    </section>
+        <section>
+            <h2>Seguindo (0)</h2>
+        </section>
 
-</main>
+    </main>
+
 
 {% endblock %}
