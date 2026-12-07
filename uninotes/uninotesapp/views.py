@@ -1,3 +1,5 @@
+from uuid import uuid4
+
 from django.shortcuts import redirect, render, get_object_or_404
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login as fazer_login, logout as fazer_logout
@@ -6,7 +8,7 @@ from django.contrib import messages
 from django.db.models import Avg, Count
 from django.http import JsonResponse, request
 from django.views.decorators.http import require_POST
-from .models import Curso, Denuncia, Faculdade, Material, Comentario, Mensagem, Professor, Visualizacao, Avaliacao, Materiais_salvos, Aluno, Notificacao
+from .models import Curso, Denuncia, Faculdade, Material, Comentario, Mensagem, Professor, Seguidor, Visualizacao, Avaliacao, Materiais_salvos, Aluno, Notificacao
 from django.urls import reverse
 from django.http import FileResponse, Http404
 from django.utils import timezone
@@ -46,11 +48,17 @@ def material(request, material_id):
     if request.method == 'POST' and 'nota' in request.POST:
         nota = request.POST['nota']
         if nota in ('1', '2', '3', '4', '5'):
-            Avaliacao.objects.update_or_create(
+            avaliacao, criada = Avaliacao.objects.update_or_create(
                 material=material,
                 usuario=request.user,
                 defaults={'avaliacao': int(nota)},
             )
+            if criada and material.usuario != request.user:
+                Notificacao.objects.create(
+                    usuario=material.usuario,
+                    titulo='avaliacao',
+                    mensagem=f'{request.user.username} avaliou seu material "{material.titulo}" com nota {nota}.'
+                )
         return redirect('material', material_id=material.id)
 
     Visualizacao.objects.update_or_create(
@@ -63,6 +71,9 @@ def material(request, material_id):
     resumo = avaliacoes.aggregate(media=Avg('avaliacao'), quantidade=Count('id'))
     minha_nota = avaliacoes.filter(usuario=request.user).values_list('avaliacao', flat=True).first()
     esta_salvo = Materiais_salvos.objects.filter(material=material, usuario=request.user).exists()
+    seguidor = Aluno.objects.get(usuario=request.user)
+    seguido = Aluno.objects.get(usuario=material.usuario)
+    esta_seguindo = Seguidor.objects.filter(seguidor=seguidor,seguido=seguido).exists()
 
     notificacoes = busca_notificacoes(request)
 
@@ -74,7 +85,9 @@ def material(request, material_id):
         'quantidade_avaliacoes': resumo['quantidade'],
         'preenchimento_estrelas': round((resumo['media'] or 0) * 20),
         'esta_salvo': esta_salvo,
-        'notificacoes': notificacoes
+        'esta_seguindo': esta_seguindo,
+        'autor': seguido,
+        'notificacoes': notificacoes,
     })
 
 
@@ -215,7 +228,7 @@ def publicar(request):
                 messages.error(request, "O arquivo excede o tamanho permitido de 20MB.")
     
     notificacoes = busca_notificacoes(request)
-    return render(request, 'pagina de publica.html', {'cursos': cursos, 'faculdades' : faculdades, 'notificacoes': notificacoes})
+    return render(request, 'pagina de publica.html', {'cursos': cursos, 'faculdades' : faculdades, 'tipos': Material.TIPOS,'notificacoes': notificacoes})
 
 def login_usuario(request):
     if request.method == "POST":
@@ -330,6 +343,12 @@ def criar_comentario(request, material_id):
         comentario.criado_em
     ).strftime("%d/%m/%Y %H:%M")
 
+    if material.usuario != request.user:
+        Notificacao.objects.create(
+            usuario=material.usuario,
+            titulo='comentario',
+            mensagem=f'{request.user.username} comentou no seu material "{material.titulo}".'
+        )
 
     return JsonResponse({
         "id": comentario.id,
@@ -361,7 +380,7 @@ def salvar_denuncia(request):
 def modal_denuncia(request, material_id):
     material = get_object_or_404(Material, id=material_id)
 
-    return render(request, 'modal_denuncia.html', {'material': material})
+    return render(request, 'modal_denuncia.html', {'material': material, 'denuncia_avulsa': True})
 
 
 @login_required(login_url='login')
@@ -513,8 +532,6 @@ def perfil(request):
     usuario = request.user
     aluno = Aluno.objects.filter(usuario=usuario).select_related('curso', 'instituicao').first()
     materiais_publicados = Material.objects.filter(usuario=usuario)
-    materiais_salvos = Materiais_salvos.objects.filter(usuario=usuario)
-
     notificacoes = busca_notificacoes(request)
     
     contexto = {'usuario': usuario,
@@ -524,13 +541,37 @@ def perfil(request):
         'instituicao_nome': aluno.instituicao.name if aluno and aluno.instituicao else '',
         'materiais_publicados': materiais_publicados,
         'quantidade_publicados': materiais_publicados.count(),
-        'quantidade_salvos': materiais_salvos.count(),
+        'quantidade_salvos': Materiais_salvos.objects.filter(usuario=usuario).count(),
+        'quantidade_seguidores': Seguidor.objects.filter(seguido=aluno).count(),
         'notificacoes': notificacoes,
     }
 
     return render(request, 'tela_de_perfil.html', contexto)
 
 
+
+@login_required(login_url='login')
+@require_POST
+def seguir_aluno(request,material_id):
+    seguidor = Aluno.objects.get(usuario=request.user)
+    material = get_object_or_404(Material, id=material_id)
+    seguido = Aluno.objects.get(usuario=material.usuario)
+    if seguidor==seguido:
+        return redirect('perfil')  
+    Seguidor.objects.get_or_create(seguidor=seguidor,seguido=seguido)
+    return redirect('material',material_id=material_id)
+
+@login_required(login_url='login')
+@require_POST
+def deixar_de_seguir(request,material_id):
+    seguidor = Aluno.objects.get(usuario=request.user)
+    material = get_object_or_404(Material, id=material_id)
+    seguido = Aluno.objects.get(usuario=material.usuario)
+    Seguidor.objects.filter(
+        seguidor=seguidor,
+        seguido=seguido
+    ).delete()
+    return redirect('material',material_id=material_id)
 
 @login_required(login_url='login')
 def alterar_foto(request):
