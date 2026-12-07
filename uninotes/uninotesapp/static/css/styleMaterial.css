@@ -14,141 +14,6 @@ button{
     font-family: inherit;
 }
 
-.publicar-pesquisa{
-    position: fixed;
-    z-index: 2;
-    top: 0;
-    left: 250px;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    width: calc(100% - 250px);
-    height: 70px;
-    padding: 0 24px;
-    background-color: #FCE9A4;
-    border-bottom: 1px solid #b3c7b9;
-}
-.publicar-pesquisa a{
-    flex: 0 0 140px;
-    height: 35px;
-    color: white;
-    background-color: #4F762F;
-    border: none;
-    border-radius: 50px;
-    font-size: 13px;
-    font-weight: 600;
-}
-.publicar-pesquisa a:hover{
-    background-color: #5a7f35;
-    cursor: pointer;
-}
-.publicar-pesquisa input{
-    flex: 1;
-    min-width: 0;
-    max-width: 670px;
-    height: 45px;
-    padding-left: 20px;
-    color: #556b5c;
-    border: 1px solid #636363;
-    border-radius: 50px;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 500;
-}
-.publicar-pesquisa img{
-    flex: 0 0 auto;
-    width: 30px;
-    height: 30px;
-}
-.publicar-pesquisa .icone-notificacao{
-    width: 20px;
-    height: 20px;
-}
-.barraLateral{
-    position: fixed;
-    z-index: 3;
-    top: 0;
-    left: 0;
-    width: 250px;
-    height: 100vh;
-    margin: 0;
-    color: white;
-    background-color: #838E43;
-}
-.logo-titulo{
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 10px 0 0 10px;
-}
-.barraLateral .logo-titulo h2{
-    margin: 0;
-    padding-left: 0;
-    color: #fff;
-    font-size: 25px;
-    font-weight: 900;
-}
-.logo-titulo img{
-    width: 50px;
-    height: 50px;
-    border-radius: 10px;
-}
-.barraLateral button{
-    display: block;
-    width: 220px;
-    height: 40px;
-    margin: 20px 0 0 10px;
-    color: white;
-    background-color: #838E43;
-    border: none;
-    border-radius: 7px;
-    font-size: 15px;
-}
-.barraLateral button:hover{
-    background-color: #a0ad56;
-    cursor: pointer;
-}
-
-.barraLateral a{
-    display: block;
-    width: 220px;
-    height: 40px;
-    margin: 20px 0 0 10px;
-    color: white;
-    background-color: #838E43;
-    border: none;
-    border-radius: 7px;
-    font-size: 15px;
-}
-.barraLateral a:hover{
-    background-color: #a0ad56;
-    cursor: pointer;
-}
-
-.botao-inicio,
-.botao-meusMateriais{
-    display: flex;
-}
-.barraLateral .botao-inicio button,
-.barraLateral .botao-meusMateriais button{
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 0 10px;
-    text-align: left;
-}
-.barraLateral .botao-meusMateriais button{
-    gap: 8px;
-}
-.botao-inicio img{
-    width: 20px;
-    height: 20px;
-}
-.botao-meusMateriais img{
-    width: 16px;
-    height: 16px;
-}
-
 .volte-aos-materiais button{
     margin-top: 80px;
     margin-left: 300px;
@@ -187,6 +52,52 @@ button{
     font-weight: 900;
     font-size: 21px;
     color:#142A1B;
+}
+
+.autor-material {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    font-family: 'Montserrat', sans-serif;
+    
+}
+
+.autor-material img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.autor-material p {
+    margin: 0;
+    font-size: 16px;
+    color: #555;
+    font-family: inherit;
+    font-weight: 600;
+}
+
+.autor-material .botao-seguir {
+    background-color: #5A7F35;
+    height: 25px;
+    width: 90px;
+    border-radius: 15px;
+    font-family: inherit;
+    font-weight: 600;
+    color: white;
+}
+
+.autor-material .botao-seguir:hover {
+    background-color: #6f9847;
+    cursor: pointer;
+}
+
+.autor-material .botao-seguir.seguindo{
+    background-color: #FFEBA6;
+    color: #23370E;
+    border: 1px solid #939393;
 }
 
 .descricao-material{
@@ -241,7 +152,7 @@ button{
 .prof-curso-instituicao-data dt {
     color: #636363;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .prof-curso-instituicao-data dd {
@@ -356,7 +267,7 @@ button{
 .boxes h3{
     color:#142A1B;
     font-family: 'Montserrat', sans-serif;
-    font-weight: 700;
+    font-weight: 600;
     font-size: 18px;
 }
 .boxes p{

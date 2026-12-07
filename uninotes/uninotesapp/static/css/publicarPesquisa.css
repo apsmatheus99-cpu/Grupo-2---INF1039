@@ -15,7 +15,7 @@ body > div.publicar-pesquisa{
     font-family: "Montserrat", sans-serif;
 }
 
-.publicar-pesquisa > a{
+.publicar-pesquisa > .botao-publicar{
     display: inline-flex;
     flex: 0 0 110px;
     align-items: center;
@@ -31,16 +31,16 @@ body > div.publicar-pesquisa{
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 }
 
-.publicar-pesquisa > a:hover{
+.publicar-pesquisa > .botao-publicar:hover{
     background-color: #5a7f35;
 }
 
 .publicar-pesquisa > input{
-    flex: 1 1 670px;
+    flex: 1 1 0;
     min-width: 0;
-    max-width: 670px;
+    width: 0;
     height: 45px;
-    padding-left: 20px;
+    padding-inline: 20px;
     color: #556b5c;
     border: 1px solid #636363;
     border-radius: 50px;
@@ -53,6 +53,7 @@ body > div.publicar-pesquisa{
     display: grid;
     place-items: center;
     font-size: 22px;
+    color: #405e44;
     flex: 0 0 30px;
     width: 30px;
     height: 30px;

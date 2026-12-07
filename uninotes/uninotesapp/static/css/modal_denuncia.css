@@ -9,7 +9,7 @@
     justify-content: center;
     align-items: center;
     box-sizing: border-box;
-    padding: 20px;
+    padding: clamp(0.75rem, 3vw, 1.25rem);
 }
 
 #modal-denuncia.ativo {
@@ -21,7 +21,9 @@
     background: white;
     width: 100%;
     max-width: 550px;
-    padding: 30px;
+    padding: clamp(1rem, 4vw, 1.875rem);
+    max-height: 100%;
+    overflow: auto;
     border-radius: 15px;
     box-sizing: border-box;
 }
@@ -39,8 +41,8 @@
     border: none;
     padding: 0;
     line-height: 1;
-    width: 25px;
-    height: 25px;
+    width: 2.75rem;
+    height: 2.75rem;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -54,4 +56,41 @@
     min-height: 120px;
     margin: 10px 0 20px;
     box-sizing: border-box;
+}
+
+#modal-denuncia h2 {
+    padding-inline-end: 2.75rem;
+}
+
+#modal-denuncia .fechar-modal {
+    text-decoration: none;
+}
+
+#modal-denuncia button[type="submit"] {
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: #4f762f;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+#modal-denuncia textarea {
+    padding: 0.625rem;
+    resize: vertical;
+    font: inherit;
+}
+
+.pagina-denuncia {
+    margin: 0;
+    background: #ffeba6;
+    font-family: Montserrat, system-ui, sans-serif;
+}
+
+@media (max-width: 600px) {
+    #modal-denuncia textarea {
+        font-size: 1rem;
+    }
 }

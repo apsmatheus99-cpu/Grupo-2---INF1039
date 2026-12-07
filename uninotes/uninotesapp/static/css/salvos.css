@@ -76,10 +76,6 @@ aside hr {
 
 /* TOPO DA PÁGINA */
 
-body > div {
-    margin-left: 250px;
-}
-
 header {
     position: fixed;
     top: 0;

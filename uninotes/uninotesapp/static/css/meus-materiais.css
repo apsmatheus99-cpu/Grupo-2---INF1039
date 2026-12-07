@@ -68,10 +68,6 @@ aside hr {
 
 /* BARRA SUPERIOR */
 
-body > div {
-    margin-left: 250px;
-}
-
 header {
     position: fixed;
     top: 0;

@@ -6,9 +6,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alterar senha</title>
-    <link rel="stylesheet" href="{% static 'css/alterar_senha.css' %}">
+    <link rel="stylesheet" href="{% static 'css/formularios-conta.css' %}">
 </head>
-<body>
+<body class="pagina-conta">
 
     <div class="alterar-senha">
 
@@ -42,9 +42,9 @@
             </div>
 
             <div class="botoes">
-                <button type="submit" class="botao-salvar">SALVAR ALTERAÇÕES</button>
-                <button type="submit" class="botao-voltar"><a href="{% url 'configuracoes' %}">VOLTAR</a></button>
-            </div>  
+                <button type="submit">SALVAR</button>
+                <a href="{% url 'configuracoes' %}" class="cancelar">Cancelar</a>
+            </div>
 
         </form>
 

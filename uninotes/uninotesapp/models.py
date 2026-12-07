@@ -178,3 +178,14 @@ class Notificacao(models.Model):
         return f'{self.get_titulo_display()} - {self.usuario}'
 
     
+class Seguidor(models.Model):
+    seguido = models.ForeignKey(Aluno,on_delete=models.CASCADE,related_name='seguidores')
+    seguidor = models.ForeignKey(Aluno,on_delete=models.CASCADE,related_name='seguindo')
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['seguido', 'seguidor'],
+                name='seguir_uma_vez_por_usuario'
+            )
+        ]
