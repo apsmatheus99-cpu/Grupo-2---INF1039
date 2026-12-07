@@ -28,6 +28,7 @@ class Aluno(models.Model):
     instituicao= models.ForeignKey(Faculdade, on_delete=models.PROTECT, null=True, blank=True)
     periodo= models.IntegerField(null=True, blank=True)
     sobre_voce= models.TextField(max_length=1000, blank=True, default="")
+    foto = models.FileField(upload_to="fotos_perfil/", blank=True)
 
 
     def __str__(self):
@@ -159,3 +160,33 @@ class Visualizacao(models.Model):
         return f'{self.usuario} visualizou {self.material}'
 
     
+class Seguidor(models.Model):
+    seguido = models.ForeignKey(Aluno,on_delete=models.CASCADE,related_name='seguidores')
+    seguidor = models.ForeignKey(Aluno,on_delete=models.CASCADE,related_name='seguindo')
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['seguido', 'seguidor'],
+                name='seguir_uma_vez_por_usuario'
+            )
+        ]
+
+
+class Notificacao(models.Model):
+
+    TIPOS = [
+        ('material', 'Novo material'),
+        ('mensagem', 'Nova mensagem'),
+        ('avaliacao', 'Nova avaliação'),
+        ('comentario', 'Novo comentário'),
+    ]
+
+    usuario = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='notificacoes')
+    titulo = models.CharField(max_length=20,choices=TIPOS)
+    mensagem = models.TextField()
+    lida = models.BooleanField(default=False)
+    criada_em = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f'{self.get_titulo_display()} - {self.usuario}'

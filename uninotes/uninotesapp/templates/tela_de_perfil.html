@@ -10,7 +10,7 @@
 {% block content %}
 
 
-    <main>
+    <main class="perfil">
 
         <section>
             <p>SUA VIDA ACADÊMICA</p>
@@ -20,7 +20,7 @@
 
         <div>
             <div>
-                <img src="{% static 'imagens/foto-de-avatar.png' %}" alt="Foto do perfil de Lucas Praciano Soares">
+                <img src="{% if aluno.foto %}{{ aluno.foto.url }}{% else %}{% static 'imagens/foto-de-avatar.png' %}{% endif %}" alt="Foto de perfil">
             </div>
 
             <div>
@@ -39,17 +39,17 @@
         <div>
 
             <div>
-                <h2>1</h2>
+                <h2>{{ quantidade_publicados }}</h2>
                 <p>Materiais publicados</p>
             </div>
 
             <div>
-                <h2>{{ quantidade_publicados }}</h2>
+                <h2>{{ quantidade_salvos }}</h2>
                 <p>Materiais salvos</p>
             </div>
 
             <div>
-                <h2>0</h2>
+                <h2>{{ quantidade_seguidores }}</h2>
                 <p>Seguidores</p>
             </div>
 

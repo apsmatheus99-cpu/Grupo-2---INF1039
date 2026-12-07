@@ -1,0 +1,18 @@
+<div id="modal-notificacoes" role="dialog" aria-modal="true" aria-labelledby="titulo-notificacoes">
+    <div class="container-modal">
+
+        <button type="button" id="fechar-modal" class="fechar-modal" aria-label="Fechar notificações">X</button>
+        <h2 id="titulo-notificacoes">Notificações</h2>
+
+        <div id="notificacoes-lista">
+            {% for notificacao in notificacoes %}
+                <div class="notificacao">
+                    <p>{{ notificacao.mensagem }}</p>
+                </div>
+            {% empty %}
+                <p>Você não possui notificações.</p>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>

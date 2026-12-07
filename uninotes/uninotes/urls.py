@@ -51,13 +51,15 @@ urlpatterns = [
     ),
     path("editar-dados/", editar_dados, name="editar_dados"),
     path("alterar-senha/", alterar_senha, name="alterar_senha"),
+    path("alterar-foto/", alterar_foto, name="alterar_foto"),
     path("material/<int:material_id>/comentarios/", criar_comentario, name="criar_comentario"),
     path("salvar-denuncia/", salvar_denuncia, name="salvar_denuncia"),
     path('material/<int:material_id>/denuncia/', modal_denuncia, name='modal_denuncia'),
     path('material/<int:material_id>/baixar/', baixar_material, name='baixar_material'),
     path('material/<int:material_id>/salvar/', salvar_material, name='salvar_material'),
     path('material/<int:material_id>/dessalvar/', dessalvar_material, name='dessalvar_material'),
-
+    path('material/<int:material_id>/seguir/',seguir_aluno, name='seguir_aluno'),
+    path('material/<int:material_id>/deixar_de_seguir/',deixar_de_seguir, name='deixar_de_seguir'),
 ]
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

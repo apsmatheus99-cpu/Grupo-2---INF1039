@@ -1,12 +1,28 @@
 {% load static %}
 
+{% if denuncia_avulsa %}
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Denúncia - UNINOTES</title>
+{% endif %}
 <link rel="stylesheet" href="{% static 'css/modal_denuncia.css' %}">
 
-<div id="modal-denuncia">
-    <div class="container-modal">
+{% if denuncia_avulsa %}
+</head>
+<body class="pagina-denuncia">
+{% endif %}
+<div id="modal-denuncia"{% if denuncia_avulsa %} class="ativo"{% endif %}>
+    <div class="container-modal" role="dialog" aria-modal="true" aria-labelledby="titulo-denuncia">
 
-        <button type="button" id="fechar-modal-denuncia"class="fechar-modal"aria-label="Fechar janela">&times;</button>
-        <h2>Denúncia</h2>
+        {% if denuncia_avulsa %}
+        <a class="fechar-modal" href="{% url 'material' material.id %}" aria-label="Voltar ao material">&times;</a>
+        {% else %}
+        <button type="button" id="fechar-modal-denuncia" class="fechar-modal" aria-label="Fechar janela">&times;</button>
+        {% endif %}
+        <h2 id="titulo-denuncia">Denúncia</h2>
         <p>Informe o motivo pelo qual você deseja denunciar este material.</p>
 
         <form method="POST" action="{% url 'salvar_denuncia' %}">
@@ -21,4 +37,9 @@
     </div>
 </div>
 
+{% if denuncia_avulsa %}
+</body>
+</html>
+{% else %}
 <script src="{% static 'javascript/modal_denuncia.js' %}"></script>
+{% endif %}
