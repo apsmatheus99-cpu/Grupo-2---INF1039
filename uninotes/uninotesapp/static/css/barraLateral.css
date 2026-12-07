@@ -87,3 +87,11 @@
     width: 16px;
     height: 16px;
 }
+
+#modal-notificacoes {
+    display: none;
+}
+
+#modal-notificacoes.ativo {
+    display: block;
+}

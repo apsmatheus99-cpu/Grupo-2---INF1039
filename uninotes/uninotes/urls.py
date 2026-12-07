@@ -25,6 +25,7 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('accounts/', include('allauth.urls')),
     path('users/', cadastro_usuario, name='cadastro_usuario'),
     path('users/',
         include('django.contrib.auth.urls')),
@@ -60,6 +61,11 @@ urlpatterns = [
     path('material/<int:material_id>/dessalvar/', dessalvar_material, name='dessalvar_material'),
     path('material/<int:material_id>/seguir/',seguir_aluno, name='seguir_aluno'),
     path('material/<int:material_id>/deixar_de_seguir/',deixar_de_seguir, name='deixar_de_seguir'),
+    path('alterar-foto/', alterar_foto, name='alterar_foto'),
+    path('material/<int:material_id>/excluir/', excluir_material, name='excluir_material'),
+     
+
+
 ]
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

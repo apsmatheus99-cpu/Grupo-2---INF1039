@@ -17,14 +17,14 @@
 
             <div class="modal-cabecalho">
                 <h2>Alterar foto</h2>
-                <a href="{% url 'configuracoes' %}" class="fechar">X</a>
+                <!--<a href="{% url 'configuracoes' %}" class="fechar">X</a>-->
             </div>
 
             <p>Escolha uma imagem para o seu perfil.</p>
 
             {% if messages %}
                 {% for message in messages %}
-                    <p>{{ message }}</p>
+                    <p class="mensagem">{{ message }}</p>
                 {% endfor %}
             {% endif %}
 
@@ -36,7 +36,7 @@
                 {% endif %}
             </div>
 
-            <form action="{% url 'alterar_foto' %}" method="POST" enctype="multipart/form-data">
+            <form class="form-foto" action="{% url 'alterar_foto' %}" method="POST" enctype="multipart/form-data">
                 {% csrf_token %}
 
                 <input type="file" id="foto" name="foto" accept="image/jpeg,image/png,image/webp,image/gif" required>

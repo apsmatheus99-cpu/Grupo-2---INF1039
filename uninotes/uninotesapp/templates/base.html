@@ -12,6 +12,8 @@
     {% block css_padrao %}<link rel="stylesheet" href="{% static 'css/styleMaterial.css' %}">{% endblock %}
     <link rel="stylesheet" href="{% static 'css/barraLateral.css' %}">
     <link rel="stylesheet" href="{% static 'css/publicarPesquisa.css' %}">
+    <link rel="stylesheet" href="{% static 'css/modal_notificacoes.css' %}">
+    
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     
     <link rel="stylesheet" href="{% static 'css/modal_notificacoes.css' %}">
@@ -34,6 +36,7 @@
         <i class="fa-solid fa-circle-user icone-barra-pesquisa" aria-hidden="true"></i>
     </div>
     
+    {% include 'modal_notificacoes.html' %}
 
 <div class="conteudo-uninotes">
 {% block content %}

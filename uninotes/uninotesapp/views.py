@@ -6,9 +6,9 @@ from django.contrib.auth import authenticate, login as fazer_login, logout as fa
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db.models import Avg, Count
-from django.http import JsonResponse
+from django.http import JsonResponse, request
 from django.views.decorators.http import require_POST
-from .models import Curso, Denuncia, Faculdade, Material, Comentario, Mensagem, Professor, Seguidor, Visualizacao, Avaliacao, Materiais_salvos, Aluno
+from .models import Curso, Denuncia, Faculdade, Material, Comentario, Mensagem, Professor, Seguidor, Visualizacao, Avaliacao, Materiais_salvos, Aluno, Notificacao
 from django.urls import reverse
 from django.http import FileResponse, Http404
 from django.utils import timezone
@@ -16,6 +16,9 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth import update_session_auth_hash
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
+from PIL import Image
+from django.db.models.functions import TruncMonth
+import calendar
 
 
 def login(request):
@@ -45,11 +48,17 @@ def material(request, material_id):
     if request.method == 'POST' and 'nota' in request.POST:
         nota = request.POST['nota']
         if nota in ('1', '2', '3', '4', '5'):
-            Avaliacao.objects.update_or_create(
+            avaliacao, criada = Avaliacao.objects.update_or_create(
                 material=material,
                 usuario=request.user,
                 defaults={'avaliacao': int(nota)},
             )
+            if criada and material.usuario != request.user:
+                Notificacao.objects.create(
+                    usuario=material.usuario,
+                    titulo='avaliacao',
+                    mensagem=f'{request.user.username} avaliou seu material "{material.titulo}" com nota {nota}.'
+                )
         return redirect('material', material_id=material.id)
 
     Visualizacao.objects.update_or_create(
@@ -66,6 +75,8 @@ def material(request, material_id):
     seguido = Aluno.objects.get(usuario=material.usuario)
     esta_seguindo = Seguidor.objects.filter(seguidor=seguidor,seguido=seguido).exists()
 
+    notificacoes = busca_notificacoes(request)
+
     return render(request, 'material.html', {
         'material': material,
         'opcoes_de_nota': range(1, 6),
@@ -75,7 +86,8 @@ def material(request, material_id):
         'preenchimento_estrelas': round((resumo['media'] or 0) * 20),
         'esta_salvo': esta_salvo,
         'esta_seguindo': esta_seguindo,
-        'autor': seguido
+        'autor': seguido,
+        'notificacoes': notificacoes,
     })
 
 
@@ -99,7 +111,9 @@ def mensagens(request):
         mensagens_recebidas= Mensagem.objects.filter(remetente= contato_selecionado, destinatario= request.user)
         mensagens_conversa= (mensagens_enviadas | mensagens_recebidas).order_by('data_envio')
     contatos= User.objects.exclude(id=request.user.id)
-    return render(request, 'tela_mensagem.html', {'contatos': contatos, 'contato_selecionado': contato_selecionado, 'mensagens_conversa': mensagens_conversa})
+
+    notificacoes = busca_notificacoes(request)
+    return render(request, 'tela_mensagem.html', {'contatos': contatos, 'contato_selecionado': contato_selecionado, 'mensagens_conversa': mensagens_conversa, 'notificacoes': notificacoes})
 
     
 def esqueci_senha(request):
@@ -113,26 +127,70 @@ def inicio(request):
     if request.user.is_authenticated:
         recentes = Visualizacao.objects.filter(usuario=request.user).select_related('material').order_by('-visualizado_em')[:3]
 
-    return render(request, 'telaInicio.html', {'materiais': materiais, 'recentes': recentes})
+    notificacoes = busca_notificacoes(request)
+    return render(request, 'telaInicio.html', {'materiais': materiais, 'recentes': recentes, 'notificacoes': notificacoes})
 
 @login_required(login_url='login')
 def configuracoes(request):
-    return render(request, 'pagina_configuracoes.html')
+
+    notificacoes = busca_notificacoes(request)
+    return render(request, 'pagina_configuracoes.html', {'notificacoes': notificacoes})
 
 @login_required(login_url='login')
 def estatisticas(request):
-    return render(request, 'tela_estatistica.html')
+    materiais = Material.objects.filter(usuario=request.user)
+    total_materiais = materiais.count()
+    visualizacoes = Visualizacao.objects.filter(material__usuario=request.user).count()
+    comentarios = Comentario.objects.filter(material__usuario=request.user).count()
+    avaliacao_media = Avaliacao.objects.filter(material__usuario=request.user).aggregate(media=Avg('avaliacao'))['media'] or 0
+    ano_atual = timezone.now().year
+
+    publicacoes = materiais.filter(
+        data_publicacao__year=ano_atual).annotate(
+        mes=TruncMonth('data_publicacao')).values('mes').annotate(
+        total=Count('id')).order_by('mes')
+
+    totais_por_mes = {
+        item['mes'].month: item['total']
+        for item in publicacoes
+    }
+
+    materiais_por_mes = [
+        {
+            'mes': calendar.month_name[mes],
+            'total': totais_por_mes.get(mes, 0)
+        }
+        for mes in range(1, 13)
+    ]
+
+    contexto = {
+        'total_materiais': total_materiais,
+        'visualizacoes': visualizacoes,
+        'comentarios': comentarios,
+        'avaliacao_media': round(avaliacao_media, 1),
+        'materiais_por_mes': materiais_por_mes,
+    }
+
+    return render(request,'tela_estatistica.html',contexto)
 
 @login_required(login_url='login')
 def meus_materiais(request):
-    return render(request, 'meus materiais.html')
+    notificacoes = busca_notificacoes(request)
+    
+    materiais= Material.objects.filter(usuario=request.user)
+    contexto={'notificacoes': notificacoes, 'materiais': materiais, 'quantidade_publicados': materiais.count()}
+    return render(request, 'meus materiais.html', contexto)
+
 
 @login_required(login_url='login')
 def salvos(request):
     usuario = request.user
     materiais_salvos = Materiais_salvos.objects.filter(usuario=usuario)
+
+    notificacoes = busca_notificacoes(request)
     return render(request, 'salvos.html',{
-        'materiais_salvos': materiais_salvos
+        'materiais_salvos': materiais_salvos,
+        'notificacoes': notificacoes
     })
 
 @login_required(login_url='login')
@@ -169,7 +227,8 @@ def publicar(request):
             else: 
                 messages.error(request, "O arquivo excede o tamanho permitido de 20MB.")
     
-    return render(request, 'pagina de publica.html', {'cursos': cursos, 'faculdades': faculdades, 'tipos': Material.TIPOS})
+    notificacoes = busca_notificacoes(request)
+    return render(request, 'pagina de publica.html', {'cursos': cursos, 'faculdades' : faculdades, 'tipos': Material.TIPOS,'notificacoes': notificacoes})
 
 def login_usuario(request):
     if request.method == "POST":
@@ -284,6 +343,12 @@ def criar_comentario(request, material_id):
         comentario.criado_em
     ).strftime("%d/%m/%Y %H:%M")
 
+    if material.usuario != request.user:
+        Notificacao.objects.create(
+            usuario=material.usuario,
+            titulo='comentario',
+            mensagem=f'{request.user.username} comentou no seu material "{material.titulo}".'
+        )
 
     return JsonResponse({
         "id": comentario.id,
@@ -343,7 +408,10 @@ def editar_dados(request):
         curso_id= request.POST.get('curso')
         instituicao= request.POST.get('instituicao')
         periodo= request.POST.get('periodo')
-        sobre_voce=request.POST.get('sobre_voce')
+        sobre_voce=request.POST.get('sobre_voce', '').strip()
+        if len(sobre_voce) > 100:
+            messages.error(request, "O campo 'Sobre você' deve ter no máximo 100 caracteres.")
+            return redirect('editar_dados')
         if not periodo or not periodo.isdecimal() or int(periodo)<=0:
             messages.error(request, "Informe um periodo valido")
         elif nome_completo and curso_id and instituicao and periodo: 
@@ -367,6 +435,37 @@ def editar_dados(request):
     }
     return render(request, 'editar_dados_pessoais.html', contexto)
 
+
+
+@login_required(login_url="login")
+def alterar_foto(request):
+    aluno = Aluno.objects.filter(usuario=request.user).first()
+    if request.method == "POST":
+        foto = request.FILES.get("foto")
+        if foto:
+            cabecalho = foto.read(12)
+            foto.seek(0)
+            if cabecalho.startswith(b"\x89PNG\r\n\x1a\n"):
+                extensao = "png"
+            elif cabecalho.startswith(b"\xff\xd8\xff"):
+                extensao = "jpg"
+            elif cabecalho.startswith((b"GIF87a", b"GIF89a")):
+                extensao = "gif"
+            elif cabecalho[:4] == b"RIFF" and cabecalho[8:12] == b"WEBP":
+                extensao = "webp"
+            else:
+                messages.error(request, "Envie uma imagem PNG, JPEG, GIF ou WebP.")
+                return render(request, "alterar_foto.html", {"aluno": aluno})
+
+            aluno, _ = Aluno.objects.get_or_create(
+                usuario=request.user, defaults={"name": request.user.username}
+            )
+            aluno.foto.save(f"perfil.{extensao}", foto)
+            messages.success(request, "Foto alterada com sucesso.")
+            return redirect("alterar_foto")
+        messages.error(request, "Selecione uma foto.")
+
+    return render(request, "alterar_foto.html", {"aluno": aluno})
 
 
 @login_required
@@ -433,6 +532,8 @@ def perfil(request):
     usuario = request.user
     aluno = Aluno.objects.filter(usuario=usuario).select_related('curso', 'instituicao').first()
     materiais_publicados = Material.objects.filter(usuario=usuario)
+    notificacoes = busca_notificacoes(request)
+    
     contexto = {'usuario': usuario,
         'aluno': aluno,
         'curso_nome': aluno.curso.name if aluno and aluno.curso else '',
@@ -442,39 +543,11 @@ def perfil(request):
         'quantidade_publicados': materiais_publicados.count(),
         'quantidade_salvos': Materiais_salvos.objects.filter(usuario=usuario).count(),
         'quantidade_seguidores': Seguidor.objects.filter(seguido=aluno).count(),
+        'notificacoes': notificacoes,
     }
+
     return render(request, 'tela_de_perfil.html', contexto)
 
-
-@login_required(login_url='login')
-def alterar_foto(request):
-    aluno, _ = Aluno.objects.get_or_create(
-        usuario=request.user, defaults={'name': request.user.username}
-    )
-    if request.method == 'POST':
-        foto = request.FILES.get('foto')
-        if not foto:
-            messages.error(request, 'Selecione uma foto.')
-        elif foto.size > 5 * 1024 * 1024:
-            messages.error(request, 'A foto excede o limite de 5 MB.')
-        else:
-            from PIL import Image
-
-            try:
-                with Image.open(foto, formats=('JPEG', 'PNG', 'WEBP', 'GIF')) as imagem:
-                    extensao = imagem.format.lower()
-                    imagem.verify()
-            except (OSError, ValueError, Image.DecompressionBombError):
-                messages.error(request, 'Envie uma imagem JPG, PNG, WebP ou GIF válida.')
-            else:
-                foto.seek(0)
-                foto.name = f'{uuid4().hex}.{extensao}'
-                aluno.foto = foto
-                aluno.save(update_fields=['foto'])
-                messages.success(request, 'Imagem alterada com sucesso.')
-                return redirect('configuracoes')
-
-    return render(request, 'alterar_foto.html', {'aluno': aluno})
 
 
 @login_required(login_url='login')
@@ -499,3 +572,52 @@ def deixar_de_seguir(request,material_id):
         seguido=seguido
     ).delete()
     return redirect('material',material_id=material_id)
+
+@login_required(login_url='login')
+def alterar_foto(request):
+    aluno, criado = Aluno.objects.get_or_create(
+        usuario=request.user,
+        defaults={'name': request.user.username}
+    )
+
+    if request.method == 'POST':
+        foto = request.FILES.get('foto')
+
+        if foto:
+            if foto.size <= 5 * 1024 * 1024:
+                try:
+                    imagem = Image.open(foto)
+                    imagem.verify()
+                except (OSError, ValueError, Image.DecompressionBombError):
+                    messages.error(request, "O arquivo enviado não é uma imagem válida.")
+                else:
+                    foto.seek(0)
+                    aluno.foto = foto
+                    aluno.save()
+                    messages.success(request, "Imagem alterada com sucesso.")
+                    return redirect("configuracoes")
+            else:
+                messages.error(request, "A foto excede o limite de 5 MB.")
+        else:
+            messages.error(request, "Selecione uma foto.")
+
+    contexto = {
+        'aluno': aluno
+    }
+
+    return render(request, 'alterar_foto.html', contexto)
+
+@login_required(login_url='login')
+def busca_notificacoes(request):
+
+    notificacoes = Notificacao.objects.filter(usuario=request.user).order_by('-criada_em')
+
+    return notificacoes
+
+@login_required(login_url='login')
+@require_POST
+def excluir_material(request, material_id):
+    material = get_object_or_404(Material, id=material_id, usuario=request.user)
+    material.delete()
+    messages.success(request, "Material excluído com sucesso.")
+    return redirect('meus_materiais')

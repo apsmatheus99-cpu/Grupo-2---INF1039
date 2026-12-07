@@ -4,6 +4,8 @@ import django.db.models.deletion
 from django.conf import settings
 from django.db import migrations, models
 
+from ._operations import AddSharedField
+
 
 class Migration(migrations.Migration):
 
@@ -13,7 +15,7 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
-        migrations.AddField(
+        AddSharedField(
             model_name='aluno',
             name='curso',
             field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.PROTECT, to='uninotesapp.curso'),
@@ -23,22 +25,22 @@ class Migration(migrations.Migration):
             name='foto',
             field=models.FileField(blank=True, upload_to='fotos_perfil/'),
         ),
-        migrations.AddField(
+        AddSharedField(
             model_name='aluno',
             name='instituicao',
             field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.PROTECT, to='uninotesapp.faculdade'),
         ),
-        migrations.AddField(
+        AddSharedField(
             model_name='aluno',
             name='periodo',
             field=models.IntegerField(blank=True, null=True),
         ),
-        migrations.AddField(
+        AddSharedField(
             model_name='aluno',
             name='sobre_voce',
             field=models.TextField(blank=True, default='', max_length=1000),
         ),
-        migrations.AddField(
+        AddSharedField(
             model_name='aluno',
             name='usuario',
             field=models.OneToOneField(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, to=settings.AUTH_USER_MODEL),

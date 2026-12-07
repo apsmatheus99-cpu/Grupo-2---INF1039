@@ -1,0 +1,79 @@
+.modal-compartilhar {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-compartilhar.ativo {
+    display: flex;
+}
+
+.conteudo-modal-compartilhar {
+    position: relative;
+    width: 550px;
+    max-width: 100%;
+    padding: 35px 25px;
+    border-radius: 20px;
+    background-color: #F7E9B2;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+    font-family: "Montserrat", sans-serif;
+}
+
+.conteudo-modal-compartilhar h2 {
+    color: #4F762F;
+    font-size: 26px;
+}
+
+.conteudo-modal-compartilhar p {
+    color: #333;
+    font-size: 16px;
+}
+
+.conteudo-modal-compartilhar > button:not(.fechar-modal-compartilhar) {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px;
+    border: 2px solid #4F762F;
+    border-radius: 10px;
+    background-color: #4F762F;
+    color: white;
+    font-family: "Montserrat", sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.conteudo-modal-compartilhar > button#compartilhar-whatsapp {
+    background-color: #FDFAF1;
+    color: #4F762F;
+}
+
+.conteudo-modal-compartilhar > button:hover {
+    opacity: 0.85;
+}
+
+.conteudo-modal-compartilhar .fechar-modal-compartilhar {
+    position: absolute;
+    top: 8px;
+    right: 15px;
+    border: none;
+    background: transparent;
+    color: #4F762F;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+#mensagem-compartilhar {
+    min-height: 20px;
+    color: #4F762F;
+}

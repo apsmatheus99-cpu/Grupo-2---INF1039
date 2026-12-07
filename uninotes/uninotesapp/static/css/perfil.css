@@ -10,6 +10,106 @@ body{
     background-color: #FFEBA6;
 }
 
+body > button{
+    position: fixed;
+    z-index: 2;
+    top: 18px;
+    left: 275px;
+    width: 140px;
+    height: 35px;
+    border: none;
+    border-radius: 50px;
+    background-color: #4F762F;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+body > button:hover{
+    background-color: #3F6126;
+}
+
+body > a{
+    position: fixed;
+    z-index: 2;
+    top: 18px;
+    left: 275px;
+    width: 140px;
+    height: 35px;
+    border: none;
+    border-radius: 50px;
+    background-color: #4F762F;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+body > a:hover{
+    background-color: #3F6126;
+}
+
+body > form:first-of-type{
+    position: fixed;
+    z-index: 1;
+    top: 0;
+    left: 250px;
+    width: calc(100% - 250px);
+    height: 70px;
+    display: flex;
+    align-items: center;
+    background-color: #F7E9B2;
+    border-bottom: 1px solid #b3c7b9;
+}
+
+body > form:first-of-type input{
+    margin-left: 205px;
+    width: 550px;
+    height: 45px;
+    padding-left: 20px;
+    border: 1px solid #636363;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.sobre-voce {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    line-height: 1.5;
+}
+
+body > form:first-of-type input:focus{
+    outline: none;
+    border-color: #4F762F;
+}
+
+body > div:first-of-type{
+    position: fixed;
+    z-index: 3;
+    top: 15px;
+    right: 30px;
+    display: flex;
+    gap: 10px;
+}
+
+body > div:first-of-type button{
+    height: 40px;
+    padding: 0 15px;
+    border: none;
+    border-radius: 50px;
+    background-color: #838E43;
+    color: white;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+body > div:first-of-type button:hover{
+    background-color: #6F7938;
+}
+
 main{
     margin-left: 250px;
     padding-top: 110px;
@@ -56,7 +156,8 @@ main > section:first-child button:hover{
 
 main > div:nth-of-type(1){
     width: 850px;
-    height: 190px;
+    min-height: 190px;
+    height: auto;
     margin-left: 80px;
     margin-top: 25px;
     padding: 25px;
