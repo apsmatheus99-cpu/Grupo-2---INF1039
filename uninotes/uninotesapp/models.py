@@ -84,6 +84,7 @@ class Material(models.Model):
 
     arquivo = models.FileField(upload_to='materiais/')
     data_publicacao = models.DateTimeField(auto_now_add=True)
+    downloads = models.PositiveIntegerField(default=0)
     
     def __str__(self):
         return self.titulo

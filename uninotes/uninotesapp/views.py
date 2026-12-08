@@ -1,11 +1,10 @@
 from uuid import uuid4
-
 from django.shortcuts import redirect, render, get_object_or_404
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login as fazer_login, logout as fazer_logout
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
-from django.db.models import Avg, Count
+from django.db.models import Avg, Count, Sum, F
 from django.http import JsonResponse, request
 from django.views.decorators.http import require_POST
 from .models import Curso, Denuncia, Faculdade, Material, Comentario, Mensagem, Professor, Seguidor, Visualizacao, Avaliacao, Materiais_salvos, Aluno, Notificacao
@@ -71,8 +70,19 @@ def material(request, material_id):
     resumo = avaliacoes.aggregate(media=Avg('avaliacao'), quantidade=Count('id'))
     minha_nota = avaliacoes.filter(usuario=request.user).values_list('avaliacao', flat=True).first()
     esta_salvo = Materiais_salvos.objects.filter(material=material, usuario=request.user).exists()
-    seguidor = Aluno.objects.get(usuario=request.user)
-    seguido = Aluno.objects.get(usuario=material.usuario)
+    seguidor, _ = Aluno.objects.get_or_create(
+        usuario=request.user,
+        defaults={
+            'name': (request.user.get_full_name() or request.user.username)[:50]
+        }
+    )
+
+    seguido, _ = Aluno.objects.get_or_create(
+        usuario=material.usuario,
+        defaults={
+            'name': (material.usuario.get_full_name() or material.usuario.username)[:50]
+        }
+    )
     esta_seguindo = Seguidor.objects.filter(seguidor=seguidor,seguido=seguido).exists()
 
     notificacoes = busca_notificacoes(request)
@@ -139,16 +149,50 @@ def configuracoes(request):
 @login_required(login_url='login')
 def estatisticas(request):
     materiais = Material.objects.filter(usuario=request.user)
+
     total_materiais = materiais.count()
-    visualizacoes = Visualizacao.objects.filter(material__usuario=request.user).count()
-    comentarios = Comentario.objects.filter(material__usuario=request.user).count()
-    avaliacao_media = Avaliacao.objects.filter(material__usuario=request.user).aggregate(media=Avg('avaliacao'))['media'] or 0
+
+    visualizacoes = Visualizacao.objects.filter(
+        material__usuario=request.user
+    ).count()
+
+    comentarios = Comentario.objects.filter(
+        material__usuario=request.user
+    ).count()
+
+    downloads = materiais.aggregate(
+        total=Sum('downloads')
+    )['total'] or 0
+
+    materiais_salvos = Materiais_salvos.objects.filter(
+        material__usuario=request.user
+    ).count()
+
+    aluno, _ = Aluno.objects.get_or_create(
+        usuario=request.user,
+        defaults={'name': request.user.username}
+    )
+
+    seguidores = Seguidor.objects.filter(
+        seguido=aluno
+    ).count()
+
+    avaliacao_media = Avaliacao.objects.filter(
+        material__usuario=request.user,
+        avaliacao__range=(1, 5)
+    ).aggregate(
+        media=Avg('avaliacao')
+    )['media'] or 0
+
     ano_atual = timezone.now().year
 
     publicacoes = materiais.filter(
-        data_publicacao__year=ano_atual).annotate(
-        mes=TruncMonth('data_publicacao')).values('mes').annotate(
-        total=Count('id')).order_by('mes')
+        data_publicacao__year=ano_atual
+    ).annotate(
+        mes=TruncMonth('data_publicacao')
+    ).values('mes').annotate(
+        total=Count('id')
+    ).order_by('mes')
 
     totais_por_mes = {
         item['mes'].month: item['total']
@@ -166,12 +210,15 @@ def estatisticas(request):
     contexto = {
         'total_materiais': total_materiais,
         'visualizacoes': visualizacoes,
+        'downloads': downloads,
+        'materiais_salvos': materiais_salvos,
+        'seguidores': seguidores,
         'comentarios': comentarios,
         'avaliacao_media': round(avaliacao_media, 1),
         'materiais_por_mes': materiais_por_mes,
     }
 
-    return render(request,'tela_estatistica.html',contexto)
+    return render(request, 'tela_estatistica.html', contexto)
 
 @login_required(login_url='login')
 def meus_materiais(request):
@@ -385,17 +432,23 @@ def modal_denuncia(request, material_id):
 
 @login_required(login_url='login')
 def baixar_material(request, material_id):
-
     material = get_object_or_404(Material, id=material_id)
+
     if not material.arquivo:
         raise Http404("Este material não possui arquivo.")
+
     nome_arquivo = material.arquivo.name.rsplit('/', 1)[-1]
+
     try:
         arquivo = material.arquivo.open('rb')
     except (FileNotFoundError, OSError):
         raise Http404("O arquivo deste material não foi encontrado.")
 
-    return FileResponse(arquivo, as_attachment=True,filename=nome_arquivo)
+    Material.objects.filter(id=material.id).update(
+        downloads=F('downloads') + 1
+    )
+
+    return FileResponse(arquivo, as_attachment=True, filename=nome_arquivo)
 
 
 @login_required
