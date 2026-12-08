@@ -70,11 +70,16 @@ button{
     object-fit: cover;
     flex-shrink: 0;
 }
+.autor-material .autor-label {
+    font-size: 14px;
+    color: #636363;
+    font-family: inherit;
+    font-weight: 700;
+}
 
 .autor-material p {
     margin: 0;
-    font-size: 16px;
-    color: #555;
+    font-size: 14px;
     font-family: inherit;
     font-weight: 600;
 }
@@ -113,9 +118,9 @@ button{
     display: flex;
     color:#656565;   
 }
-.autor-material p:first-of-type{
+.autor-material p:first-of-type {
     color: #636363;
-    font-family: "Open Sans", sans-serif;
+    font-family: "Montserrat", sans-serif;
 }
 .autor-material p:nth-of-type(2){
     padding-left: 10px;

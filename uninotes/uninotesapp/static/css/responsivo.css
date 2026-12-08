@@ -518,3 +518,7 @@ body:has(> .container) {
         font-size: 1rem;
     }
 }
+
+.boxes-materiais {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+}

@@ -24,7 +24,10 @@
             {% else %}
                 <img src="{% static 'imagens/foto-de-avatar.png' %}" alt="Foto padrão">
             {% endif %}
-            <p><b>POR:</b>{{ autor.name }} - {{ autor.curso|default_if_none:"" }}</p>
+            <p class="autor-label">POR:</p>
+            <p>{{ autor.name }}</p>
+            <p class="autor-label">CURSO:</p>
+            <p>{{ autor.curso|default_if_none:"Não informado" }}</p>
             {% if request.user != material.usuario %}
                 <form method="POST" action="{% if esta_seguindo %}{% url 'deixar_de_seguir' material.id %}{% else %}{% url 'seguir_aluno' material.id %}{% endif %}">
                     {% csrf_token %}

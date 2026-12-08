@@ -35,14 +35,19 @@
             <p>{{ material.get_tipo_display }}</p>
 
             <div class="avaliacao">
-                <p><b>{{ material.get_tipo_display }}</b></p>
-                <img src="{% static 'imagens/avaliacao (2).png' %}">
+                <p><b>Avaliação</b></p>
+                <span class="estrelas-card">
+                    ★★★★★
+                    <span class="estrelas-card-preenchidas"
+                        style="width: {{ material.preenchimento_estrelas }}%;">
+                        ★★★★★
+                    </span>
+                </span>
             </div>
 
             <div class="autor">
                 <p>Por:</p>
                 <p>{{ material.usuario.get_full_name|default:material.usuario.username }}</p>
-                <button>SEGUIR</button>
             </div>
 
             <a href="{% url 'material' material.id %}">
@@ -65,12 +70,19 @@
                         <h5>{{ item.disciplina }}</h5>
 
                         <h3><b>{{ item.titulo }}</b></h3>
-
-                        <p>{{ item.get_tipo_display }}</p>
+                        
+                        <p>{{ material.get_tipo_display }}</p>
 
                         <div class="avaliacao">
-                            <p><b>{{ item.get_tipo_display }}</b></p>
-                            <img src="{% static 'imagens/avaliacao (2).png' %}">
+                            <p><b>Avaliação</b></p>
+
+                            <span class="estrelas-card">
+                                ★★★★★
+                                <span class="estrelas-card-preenchidas"
+                                    style="width: {{ item.preenchimento_estrelas }}%;">
+                                    ★★★★★
+                                </span>
+                            </span>
                         </div>
 
                         <div class="autor">
@@ -80,7 +92,6 @@
                                 {{ item.usuario.get_full_name|default:item.usuario.username }}
                             </p>
 
-                            <button>SEGUIR</button>
                         </div>
 
                         <a href="{% url 'material' item.id %}">

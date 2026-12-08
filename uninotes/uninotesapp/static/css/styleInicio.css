@@ -4,12 +4,16 @@
     font-weight: 800;
 }
 
+
+
 body{
     margin:0;
     font-family: "Montserrat", sans-serif;
     font-weight: 700;
     background-color: #FFEBA6;
 }
+
+
 
 .inicio{
     margin-top: 100px;
@@ -196,4 +200,20 @@ body{
     font-weight: 600;
     font-size: 14px;
     color: #142A1B;
+}
+
+.estrelas-card {
+    position: relative;
+    display: inline-block;
+    color: #ccc;
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+.estrelas-card-preenchidas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    color: #e3a500;
 }

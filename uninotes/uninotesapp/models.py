@@ -88,6 +88,19 @@ class Material(models.Model):
     def __str__(self):
         return self.titulo
 
+    @property
+    def media_avaliacoes(self):
+        return self.avaliacoes.filter(
+            usuario__isnull=False,
+            avaliacao__range=(1, 5)
+        ).aggregate(
+            media=models.Avg('avaliacao')
+        )['media'] or 0
+
+    @property
+    def preenchimento_estrelas(self):
+        return round(self.media_avaliacoes * 20)
+
 class Materiais_salvos(models.Model):
     aluno = models.ForeignKey(Aluno, on_delete=models.CASCADE, related_name = 'Meus_materiais',null=True,blank=True)
     material = models.ForeignKey(Material, on_delete= models.CASCADE, related_name = 'publicacoes')
