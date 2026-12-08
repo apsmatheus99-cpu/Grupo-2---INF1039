@@ -527,11 +527,16 @@ def dessalvar_material(request, material_id):
 
 
 
+
+
+
 @login_required(login_url='login')
 def perfil(request):
     usuario = request.user
     aluno = Aluno.objects.filter(usuario=usuario).select_related('curso', 'instituicao').first()
     materiais_publicados = Material.objects.filter(usuario=usuario)
+    materiais_salvos = Materiais_salvos.objects.filter(usuario=usuario)
+
     notificacoes = busca_notificacoes(request)
     
     contexto = {'usuario': usuario,
@@ -541,14 +546,11 @@ def perfil(request):
         'instituicao_nome': aluno.instituicao.name if aluno and aluno.instituicao else '',
         'materiais_publicados': materiais_publicados,
         'quantidade_publicados': materiais_publicados.count(),
-        'quantidade_salvos': Materiais_salvos.objects.filter(usuario=usuario).count(),
-        'quantidade_seguidores': Seguidor.objects.filter(seguido=aluno).count(),
+        'quantidade_salvos': materiais_salvos.count(),
         'notificacoes': notificacoes,
     }
 
     return render(request, 'tela_de_perfil.html', contexto)
-
-
 
 @login_required(login_url='login')
 @require_POST
