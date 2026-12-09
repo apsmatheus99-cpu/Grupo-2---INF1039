@@ -1,0 +1,4 @@
+Autovalores e autovetores
+
+Material de demonstração do Uninotes.
+Disciplina: Álgebra Linear

@@ -122,7 +122,11 @@ def mensagens(request):
         mensagens_enviadas= Mensagem.objects.filter(remetente= request.user, destinatario= contato_selecionado)
         mensagens_recebidas= Mensagem.objects.filter(remetente= contato_selecionado, destinatario= request.user)
         mensagens_conversa= (mensagens_enviadas | mensagens_recebidas).order_by('data_envio')
-    contatos= User.objects.exclude(id=request.user.id)
+    contatos = User.objects.filter(
+    id__in=Seguidor.objects.filter(
+        seguidor__usuario=request.user
+    ).values_list('seguido__usuario_id', flat=True)
+)
 
     notificacoes = busca_notificacoes(request)
     return render(request, 'tela_mensagem.html', {'contatos': contatos, 'contato_selecionado': contato_selecionado, 'mensagens_conversa': mensagens_conversa, 'notificacoes': notificacoes})
@@ -175,6 +179,11 @@ def inicio(request):
     materiais = Material.objects.select_related(
         'professor', 'curso', 'faculdade'
     ).all()
+
+    if not pesquisa:
+        aluno = Aluno.objects.filter(usuario=request.user).first()
+        if aluno and aluno.curso:
+            materiais = materiais.filter(curso=aluno.curso)
 
     if curso_id.isdigit():
         materiais = materiais.filter(curso_id=curso_id)

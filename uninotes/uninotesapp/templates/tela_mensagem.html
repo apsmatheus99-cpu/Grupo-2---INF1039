@@ -22,17 +22,23 @@
             <h3>Conversas</h3>
             <input type="text" class="buscar-conversa" placeholder="Buscar estudante...">
 
-            {% for usuario in contatos %}
-            <div class= "conversa" data-user-id= "{{ usuario.id}}">
-                <div class= "avatar">
-                    {{usuario.username|slice:":2"|upper}}
+                    {% for usuario in contatos %}
+            <div class="conversa" data-user-id="{{ usuario.id }}">
+                <div class="avatar">
+                    {{ usuario.username|slice:":2"|upper }}
                 </div>
-                <div class= "dados-conversa">
+
+                <div class="dados-conversa">
                     <h4>{{ usuario.username }}</h4>
                     <p>Iniciar conversa</p>
                 </div>
             </div>
-            {% endfor %}
+
+        {% empty %}
+            <p class="sem-contatos">
+                Você ainda não segue nenhum estudante.
+            </p>
+        {% endfor %}
         </div>
 
 

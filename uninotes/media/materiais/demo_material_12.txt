@@ -1,0 +1,4 @@
+Lista de matrizes
+
+Material de demonstração do Uninotes.
+Disciplina: Álgebra Linear

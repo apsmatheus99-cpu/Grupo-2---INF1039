@@ -14,17 +14,19 @@ button{
     font-family: inherit;
 }
 
-.volte-aos-materiais button{
+.volte-aos-materiais button {
     margin-top: 80px;
     margin-left: 300px;
-    color:#4F762F;
+    color: #4F762F;
     font-size: 13px;
     font-weight: 600;
-    background-color: #FCE9A4;
-    border: none;   
-    margin-bottom: 10px;    
+    background-color: transparent;
+    border: none;
+    margin-bottom: 10px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
 }
-
 
 
 .material{

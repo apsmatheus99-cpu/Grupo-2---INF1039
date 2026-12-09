@@ -1,0 +1,4 @@
+Ponteiros e alocação dinâmica
+
+Material de demonstração do Uninotes.
+Disciplina: Programação em C

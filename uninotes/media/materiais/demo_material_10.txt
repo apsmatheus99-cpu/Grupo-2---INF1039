@@ -1,0 +1,4 @@
+Exercícios de Python
+
+Material de demonstração do Uninotes.
+Disciplina: Programação
