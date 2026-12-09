@@ -29,7 +29,15 @@
 
     <div class="publicar-pesquisa">
         {% block botao_publicar %}<a class="botao-publicar" href="{% url 'publicar' %}">PUBLICAR</a>{% endblock %}
-        <input type="text" aria-label="Buscar por disciplina, matéria, assunto ou professor" placeholder="Buscar materiais">
+        <input type="text"
+            name="q"
+            form="busca-superior"
+            value="{{ pesquisa }}"
+            placeholder="Buscar materiais"
+            aria-label="Buscar materiais">
+
+        <form id="busca-superior" method="GET" action="{% url 'inicio' %}">
+        </form>
         <button type="button" id="abrir-modal-notificacoes" class="botao-notificacoes" aria-label="Notificações" aria-haspopup="dialog" aria-controls="modal-notificacoes">
             <i class="fa-solid fa-bell" aria-hidden="true"></i>
         </button>

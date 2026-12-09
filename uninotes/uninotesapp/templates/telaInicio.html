@@ -17,15 +17,84 @@
         <h1><b>ENCONTRE O MATERIAL CERTO<br>
         PARA ESTUDAR MELHOR</b></h1>
         <p>Resumos, exercícios e anotações compartilhados por estudantes de várias universidades.</p>
-        <div class="pesquisa-busca">
-            <input type="text" id="barraPesquisa" aria-label="Buscar material" placeholder="Qual conteúdo você procura?">
-            <button id="botaoBuscar">BUSCAR</button>
-        </div>
+        <form class="pesquisa-busca" method="GET" action="{% url 'inicio' %}">
+            <input type="text" id="barraPesquisa"
+                name="q"
+                value="{{ pesquisa }}"
+                aria-label="Buscar material"
+                placeholder="Qual conteúdo você procura?">
+
+            <button id="botaoBuscar" type="submit">BUSCAR</button>
+        </form>
         </div>
     </section>
     <div class="materiais-recomendados">
-        <h4>SELECIONADOS PARA VOCÊ</h4>
-        <h2><b>MATERIAIS RECOMENDADOS</b></h2>
+        {% if pesquisa %}
+            <h4>RESULTADOS DA PESQUISA</h4>
+            <h2>Resultados para "{{ pesquisa }}"</h2>
+        {% else %}
+            <h4>SELECIONADOS PARA VOCÊ</h4>
+            <h2><b>MATERIAIS RECOMENDADOS</b></h2>
+        {% endif %}
+        <div class="area-resultados">
+        {% if pesquisa %}
+        <aside class="box-filtros">
+
+            <h3><i class="fa-solid fa-sliders"></i> FILTROS</h3>
+
+            <form method="GET" action="{% url 'inicio' %}">
+
+                <input type="hidden" name="q" value="{{ pesquisa }}">
+
+                <label for="filtro-curso">Curso</label>
+
+                <select name="curso" id="filtro-curso">
+                    <option value="">Todos os cursos</option>
+
+                    {% for curso in cursos %}
+                    <option value="{{ curso.id }}"
+                        {% if curso.id|stringformat:"s" == curso_selecionado %}selected{% endif %}>
+                        {{ curso.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label for="filtro-faculdade">Faculdade</label>
+
+                <select name="faculdade" id="filtro-faculdade">
+                    <option value="">Todas as faculdades</option>
+
+                    {% for faculdade in faculdades %}
+                    <option value="{{ faculdade.id }}"
+                        {% if faculdade.id|stringformat:"s" == faculdade_selecionada %}selected{% endif %}>
+                        {{ faculdade.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label>Tipo de material</label>
+
+                <div class="tipos-filtro">
+                    {% for valor, nome in tipos %}
+                        <label>
+                            <input type="checkbox" name="tipo"
+                                value="{{ valor }}"
+                                {% if valor in tipos_selecionados %}checked{% endif %}>
+                            {{ nome }}
+                        </label>
+                    {% endfor %}
+                </div>
+
+                <button type="submit">APLICAR FILTROS</button>
+
+                <a href="{% url 'inicio' %}?q={{ pesquisa|urlencode }}">
+                    Limpar filtros
+                </a>
+
+            </form>
+
+        </aside>
+        {% endif %}
         <div class="boxes-materiais">
     {% for material in materiais %}
         <div class="material-box">
@@ -54,9 +123,12 @@
                 <h4>ABRIR</h4>
             </a>
         </div>
+        {% empty %}
+    <p>Nenhum material encontrado.</p>
     {% endfor %}
-</div>
+        </div>
     </div>
+</div>
     <div class="materiais-recomendados">
         <h4>MATERIAIS QUE VOCE ABRIU</h4>
         <h2><b>RECENTES</b></h2>

@@ -18,7 +18,9 @@ from django.core.exceptions import ValidationError
 from PIL import Image
 from django.db.models.functions import TruncMonth
 import calendar
-
+from django.db.models import Avg, Count, Sum, F, Q
+import unicodedata
+from difflib import SequenceMatcher
 
 def login(request):
     return render(request, 'tela_login.html')
@@ -129,16 +131,96 @@ def mensagens(request):
 def esqueci_senha(request):
     return render(request, 'esqueci_senha.html')
 
+def normalizar(texto):
+    texto = unicodedata.normalize('NFD', texto)
+    texto = ''.join(
+        c for c in texto if not unicodedata.combining(c)
+    )
+    return texto.lower()
+
+def comparar(pesquisa, texto):
+    palavras_pesquisa = normalizar(pesquisa).split()
+    palavras_texto = normalizar(texto).split()
+
+    for palavra in palavras_pesquisa:
+        encontrou = False
+
+        for termo in palavras_texto:
+            if palavra in termo:
+                encontrou = True
+                break
+
+            if len(palavra) >= 4:
+                semelhanca = SequenceMatcher(
+                    None, palavra, termo
+                ).ratio()
+
+                if semelhanca >= 0.80:
+                    encontrou = True
+                    break
+
+        if not encontrou:
+            return False
+
+    return True
+
 @login_required(login_url='login')
 def inicio(request):
-    materiais = Material.objects.all()
-    recentes = []
+    pesquisa = request.GET.get('q', '').strip()
 
-    if request.user.is_authenticated:
-        recentes = Visualizacao.objects.filter(usuario=request.user).select_related('material').order_by('-visualizado_em')[:3]
+    curso_id = request.GET.get('curso', '')
+    faculdade_id = request.GET.get('faculdade', '')
+    tipos_selecionados = request.GET.getlist('tipo')
+
+    materiais = Material.objects.select_related(
+        'professor', 'curso', 'faculdade'
+    ).all()
+
+    if curso_id.isdigit():
+        materiais = materiais.filter(curso_id=curso_id)
+
+    if faculdade_id.isdigit():
+        materiais = materiais.filter(faculdade_id=faculdade_id)
+
+    if tipos_selecionados:
+        materiais = materiais.filter(tipo__in=tipos_selecionados)
+
+    if pesquisa:
+        resultados = []
+
+        for material in materiais:
+            texto = ' '.join([
+                material.titulo,
+                material.disciplina,
+                material.professor.name if material.professor else '',
+                material.curso.name,
+                material.faculdade.name,
+                material.get_tipo_display()
+            ])
+
+            if comparar(pesquisa, texto):
+                resultados.append(material)
+
+        materiais = resultados
+
+    recentes = Visualizacao.objects.filter(
+        usuario=request.user
+    ).select_related('material').order_by('-visualizado_em')[:3]
 
     notificacoes = busca_notificacoes(request)
-    return render(request, 'telaInicio.html', {'materiais': materiais, 'recentes': recentes, 'notificacoes': notificacoes})
+
+    return render(request, 'telaInicio.html', {
+        'materiais': materiais,
+        'recentes': recentes,
+        'notificacoes': notificacoes,
+        'pesquisa': pesquisa,
+        'cursos': Curso.objects.all().order_by('name'),
+        'faculdades': Faculdade.objects.all().order_by('name'),
+        'tipos': Material.TIPOS,
+        'curso_selecionado': curso_id,
+        'faculdade_selecionada': faculdade_id,
+        'tipos_selecionados': tipos_selecionados,
+    })
 
 @login_required(login_url='login')
 def configuracoes(request):
